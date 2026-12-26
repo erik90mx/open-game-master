@@ -426,7 +426,11 @@ function AskDockInner({
           overflow-y-auto` has nothing to scroll against and a long thread
           pushes the question box off screen. */}
       <div className={cn("max-h-[28rem] flex-col", open ? "flex" : "hidden")}>
-        <div className="min-h-0 flex-1 overflow-y-auto px-3 pb-3 pt-1">
+        {/* The list itself takes the tab order: a scroll container no key can
+            reach is not scrollable by keyboard in Safari (axe
+            scrollable-region-focusable). */}
+        {/* eslint-disable-next-line jsx-a11y/no-noninteractive-tabindex -- a scrolling region has to take focus for the arrow keys to scroll it */}
+        <div role="group" aria-label={t("Ask the GM")} tabIndex={0} className="min-h-0 flex-1 overflow-y-auto px-3 pb-3 pt-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400/40">
           <p className="pb-2 text-xs leading-5 text-stone-500">
             {planning
               ? t("Planning with the GM. It reads the secret plan (the arc and its beats, the GM's facts, what the factions want) and may propose changes. Only you see this, and nothing changes until you approve it.")
