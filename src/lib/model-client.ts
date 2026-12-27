@@ -202,8 +202,14 @@ export type ChatRequestOptions = {
   // a turn whose calls differed would make the server read the whole prompt
   // again. A higher effort is the caller's own knowledge of its model and
   // goes out on Chat Completions whatever the knob map says, unless the
-  // field is already set or was refused before.
-  reasoningEffort?: "low" | "medium" | "high" | "max";
+  // field is already set or was refused before. "none" asks for no
+  // reasoning at all, and goes out only with effortKnown: without it, a
+  // hosted model is not sent the field the knob map never proved it takes.
+  reasoningEffort?: "none" | "low" | "medium" | "high" | "max";
+  // The caller knows its model takes `reasoning_effort` (a hosted model it
+  // names), so the value is sent as given and the probe does not gate it:
+  // any effort goes out, "low" and "none" included.
+  effortKnown?: boolean;
   // The most reasoning this call may stream, in characters, before it is cut
   // and the same call asked again without thinking, told to decide. Unset,
   // the cap every call has (model-tuning-logic.ts THINKING_BUDGET_TOKENS).
@@ -1525,13 +1531,17 @@ async function requestCustomMessageNow(
     // A call on a template that thinks by effort, not by a switch
     // (readReasoningKnob): "low" is the least it does. A higher effort is
     // the caller's own knowledge of its model, so the knob map does not
-    // gate it.
+    // gate it. A caller that knows its model takes the field (effortKnown)
+    // has any value sent as given, "none" included; without it, "none" is
+    // not sent.
     const effort = options.reasoningEffort;
     if (
       effort &&
       requestPayload.reasoning_effort === undefined &&
       !dropped.has("reasoning_effort") &&
-      (effort !== "low" || (caps.allowTemplateKwargs && reasoningKnobs.get(routeKey) === "effort"))
+      (options.effortKnown === true ||
+        (effort !== "low" && effort !== "none") ||
+        (effort === "low" && caps.allowTemplateKwargs && reasoningKnobs.get(routeKey) === "effort"))
     ) {
       requestPayload.reasoning_effort = effort;
     }
