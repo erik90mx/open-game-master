@@ -32,6 +32,7 @@ let nextId = 0;
 const listeners = new Set<() => void>();
 let queue: Request[] = [];
 let hosts = 0;
+const openers: (Element | null)[] = [];
 
 function emit() {
   for (const listener of listeners) {
@@ -40,6 +41,7 @@ function emit() {
 }
 
 function push(request: Request) {
+  openers.push(typeof document === "undefined" ? null : document.activeElement);
   queue = [...queue, request];
   emit();
 }
@@ -122,6 +124,16 @@ export function ConfirmHost() {
       hosts -= 1;
     };
   }, []);
+  useEffect(() => {
+    if (!current) return;
+    return () => {
+      // autoFocus beats Radix's returnFocus; the last dialog puts focus back to the first asker still in the page.
+      if (queue.length > 0) return;
+      const back = openers.find((el): el is HTMLElement => el instanceof HTMLElement && el.isConnected && el !== document.body);
+      back?.focus();
+      openers.length = 0;
+    };
+  }, [current]);
   if (!current) {
     return null;
   }
