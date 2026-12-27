@@ -825,3 +825,44 @@ html[data-effects="low"] .dice-tray-result-fresh[data-crit="nat1"] { animation: 
   padding-top: var(--session-hold-clear-story, 0px);
   transition: padding-top var(--dur-move, 260ms) var(--ease-settle, ease-out);
 }
+
+/* In a fight on a phone the Ask strip costs 41 px of a chronicle that keeps
+   72, so it becomes a round button over the story's top right corner and an
+   opaque panel below it, inside .cine-chat. A table without a fight, a tablet
+   and a desktop keep the strip: SessionView.tsx marks data-fight only while the
+   initiative round is on, and large text keeps its own rows. A keyboard leaves
+   a small phone 500 px or less: the strip comes back, in the column that
+   scrolls. The name stays for a screen reader, with the answers count and the
+   waiting wheel beside the face. No display here: hand.css stands the dock down
+   under the keyboard. */
+@media (max-width: 639px) and (min-height: 501px) {
+  html:not([data-text-size="large"]) .theme-table[data-fight] .cine-chat { position: relative; }
+  html:not([data-text-size="large"]) .theme-table[data-fight] .cine-chat [data-ask-dock] {
+    position: absolute; inset: 0 12px auto; height: 100%; z-index: 20;
+    overflow: clip; border-top: 0; pointer-events: none;
+  }
+  html:not([data-text-size="large"]) .theme-table[data-fight] .cine-chat [data-ask-dock] > button {
+    position: absolute; top: 8px; right: 0; display: flex; align-items: center; justify-content: center;
+    width: 40px; height: 40px; padding: 0; pointer-events: auto;
+    border: 1px solid var(--material-edge, var(--color-stone-700)); border-radius: 9999px; color: var(--color-stone-100);
+    background: var(--material-paper, var(--color-stone-950));
+  }
+  html:not([data-text-size="large"]) .theme-table[data-fight] .cine-chat [data-ask-dock] > button:focus-visible {
+    outline: 2px solid var(--color-amber-400); outline-offset: -2px;
+  }
+  html:not([data-text-size="large"]) .theme-table[data-fight] .cine-chat [data-ask-dock] > button :is(.eyebrow, svg:not(.animate-spin)) {
+    position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap;
+  }
+  html:not([data-text-size="large"]) .theme-table[data-fight] .cine-chat [data-ask-dock] > button .count-pop {
+    position: absolute; top: 0; right: 1px; font-size: 0.5625rem; line-height: 1; color: var(--color-amber-300); pointer-events: none;
+  }
+  html:not([data-text-size="large"]) .theme-table[data-fight] .cine-chat [data-ask-dock] > button > svg.animate-spin {
+    position: absolute; right: 1px; bottom: 1px; color: var(--color-amber-300);
+  }
+  html:not([data-text-size="large"]) .theme-table[data-fight] .cine-chat [data-ask-dock] > div {
+    position: absolute; top: 56px; right: 0; left: 0; max-height: min(28rem, calc(100% - 56px)); overflow: hidden auto;
+    border: 1px solid var(--material-edge, var(--color-stone-700)); border-radius: 0.9rem; color: var(--color-stone-100);
+    background: var(--material-paper, var(--color-stone-950)); box-shadow: 0 16px 40px var(--color-stone-950); pointer-events: auto;
+  }
+  html:not([data-text-size="large"]) .theme-table[data-fight] .cine-chat [data-ask-dock] > div > form { flex: 0 0 auto; }
+}
