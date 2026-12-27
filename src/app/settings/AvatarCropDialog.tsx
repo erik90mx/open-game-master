@@ -194,7 +194,7 @@ export function AvatarCropDialog({
                   onCropComplete={onCropComplete}
                   // The crop area takes focus and moves with the arrow keys;
                   // nothing said so, and it had no name to be found by.
-                  cropperProps={{ "aria-label": t("Portrait framing"), "aria-describedby": hintId }}
+                  cropperProps={{ role: "group", "aria-label": t("Portrait framing"), "aria-describedby": hintId }}
                   mediaProps={{
                     alt: "",
                     onError: () => {
