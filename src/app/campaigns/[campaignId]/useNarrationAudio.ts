@@ -65,6 +65,9 @@ export type NarrationAudio = {
   setVolume: (volume: number) => void;
   unlock: () => void;
   play: (messageId: string, url: string) => void;
+  // Stops the passage being read and drops what waits behind it, without
+  // muting (a table that hushes the voice when the player starts to type).
+  stop: () => void;
   audioByMessage: Map<string, string>;
   onTtsReady: (messageId: string, url: string, live: boolean) => void;
 };
@@ -382,9 +385,10 @@ export function useNarrationAudio(onBreak = false): NarrationAudio {
       setVolume,
       unlock,
       play,
+      stop: silence,
       audioByMessage,
       onTtsReady,
     }),
-    [muted, volume, unlocked, playingMessageId, held, playbackFailure, setMuted, setVolume, unlock, play, audioByMessage, onTtsReady],
+    [muted, volume, unlocked, playingMessageId, held, playbackFailure, setMuted, setVolume, unlock, play, silence, audioByMessage, onTtsReady],
   );
 }
