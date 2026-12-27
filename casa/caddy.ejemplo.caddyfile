@@ -1,0 +1,6 @@
+# Sitio en la red de casa. flush_interval -1 deja pasar la narración conforme se escribe.
+http://dnd.ejemplo.lan {
+	reverse_proxy 127.0.0.1:3005 {
+		flush_interval -1
+	}
+}

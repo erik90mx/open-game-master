@@ -1,0 +1,96 @@
+# Ejemplo de ajustes locales sobre el docker-compose.yml oficial, que se deja intacto
+# para poder bajarlo otra vez al actualizar. Cópialo junto a él como
+# docker-compose.override.yml (Compose lo lee solo) y cambia lo marcado con CAMBIAR.
+services:
+  open-dungeon-master:
+    # Sin compilar: `next build` pide más de 9 GB. Se usa la imagen ya compilada de
+    # Docker Hub.
+    build: !reset null
+    # Tope de memoria, para no dejar sin aire a lo demás del equipo.
+    mem_limit: 4g
+    memswap_limit: 4g
+    # Solo si el equipo no le pasa DNS a los contenedores:
+    # dns: [1.1.1.1]
+    # Solo el puerto web. El de voz (44444) queda cerrado mientras VOICE_ENABLED=0;
+    # para activarla, borrar este bloque y seguir docs/docker.md (pide https).
+    ports: !override
+      - "3005:3005"
+    # IA: cualquier proveedor con API compatible con OpenAI (aquí, Ollama Cloud). En
+    # Admin se puede elegir otro de sus modelos; lo guardado ahí gana sobre estas
+    # variables.
+    environment:
+      DEFAULT_TEXT_PROVIDER: custom
+      OPENAI_COMPAT_BASE_URL: https://ollama.com/v1
+      OPENAI_COMPAT_MODEL: deepseek-v4.1-flash:1214
+      # Sin esto la app supone 16K de ventana ("muy poco para combates"). El modelo
+      # tiene 1M; 128K es el tope que la app misma usa con proveedores hospedados.
+      OPENAI_COMPAT_CONTEXT: "128000"
+      # La clave no va aquí: `docker inspect` la mostraría. Vive en server.env, fuera
+      # del repositorio y con permisos 600; la app la lee de ahí porque el
+      # OPENAI_COMPAT_API_KEY vacío del compose oficial cae a ese archivo.
+      ODM_ENV_FILE: /run/odm/server.env
+      # Voz: el servicio `voz` habla la API de OpenAI.
+      TTS_PROVIDER: openai
+      TTS_BASE_URL: http://voz:8880
+      # "kokoro" hace que el juego dé forma a susurros y gritos; Phonon acepta
+      # cualquier nombre de modelo.
+      TTS_MODEL: kokoro-phonon
+      # CAMBIAR: una de voces/es. También lee cuando la partida pide una que aquí
+      # no existe, como ef_dora.
+      TTS_VOICE: em_lalo
+      TTS_CONCURRENCY: "2"
+    # Acomoda la pantalla de combate en celular (ver design-system/MASTER.md); se
+    # aplica en cada arranque sobre la versión ya compilada; si una versión nueva
+    # cambió ese código no se aplica y el juego arranca normal;
+    # `docker compose logs | grep celular` dice qué hizo; para quitarlo, borrar
+    # `command` y la línea de /odm-parche.
+    command: ["sh", "-c", "node /odm-parche/parche.mjs; exec node server.js"]
+    volumes:
+      - ${HOME}/.config/open-game-master/server.env:/run/odm/server.env:ro
+      - ./parche-celular:/odm-parche:ro
+  # Voz local. Sin ports ni depends_on: si la voz falla, el juego sigue; solo el
+  # juego la alcanza.
+  voz:
+    image: ghcr.io/gradium-ai/ptts-openai-server:0.4.2
+    container_name: ogm-voz
+    restart: unless-stopped
+    environment:
+      PTTS_LANG: es
+      PTTS_QUANT: q8
+      PTTS_MODEL: /models
+      PTTS_VOICE_CATALOG: ""
+      PTTS_IGNORE_SPEED: "true"
+      PTTS_MAX_CONCURRENT_REQUESTS: "4"
+    volumes:
+      - type: bind
+        source: ./modelos/phonon-40m-es   # CAMBIAR: carpeta del modelo
+        target: /models
+        read_only: true
+        bind:
+          create_host_path: false
+      # Tapa la carpeta de voces del modelo: solo valen las de voces/es.
+      - type: bind
+        source: ./voces/es
+        target: /models/voices
+        read_only: true
+        bind:
+          create_host_path: false
+    mem_limit: 900m
+    memswap_limit: 900m
+    # Con tope por cuota, ocho frases a la vez tardaban 20 s cada una; con 4
+    # núcleos fijos, dos tardan 1,7 s.
+    cpuset: "0-3"
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    logging:
+      driver: json-file
+      options:
+        max-size: 10m
+        max-file: "3"
+    healthcheck:
+      test: ["CMD","bash","-c","exec 3<>/dev/tcp/127.0.0.1/8880"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 30s

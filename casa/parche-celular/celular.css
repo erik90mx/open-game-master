@@ -1,0 +1,682 @@
+/* Combate en celular: una franja para la mano, la historia manda.
+   Solo hasta 639 px de ancho. Todo cuelga del mismo prefijo para ganar a la
+   app sin !important, y se apaga entero con el teclado blando: ahí manda la
+   app (que esconde cabecera, pestañas y Preguntar al GM). */
+
+@media (max-width: 639px) {
+  /* Las dos animaciones de 1 ms solo avisan a celular.js de dónde quedó la
+     mano. La de la jugada sustituye a la de la app con menos movimiento. */
+  @keyframes odm-mano-mesa {
+    from { opacity: 1; }
+    to { opacity: 1; }
+  }
+  @keyframes odm-mano-combate {
+    from { opacity: 1; }
+    to { opacity: 1; }
+  }
+  @keyframes odm-mano-jugada {
+    from { opacity: 1; }
+    to { opacity: 1; }
+  }
+
+  html:root .theme-table.cine-stage:has(.hand, .session-banner[data-tone="blood"]):not(:has(.session-desk[data-keyboard])) {
+    /* Cabecera: volver, título y botones en un solo renglón. */
+    & header.cine-header {
+      grid-template-columns: 2.5rem minmax(0, 1fr) auto;
+      grid-template-rows: auto;
+      align-items: center;
+      column-gap: 6px;
+      row-gap: 0;
+      /* El riel del marco mide 12 px: el título no debe quedar debajo. */
+      padding-top: calc(10px + env(safe-area-inset-top));
+      padding-right: 8px;
+      padding-bottom: 4px;
+      padding-left: 12px;
+    }
+    & .session-heading {
+      display: block;
+      min-width: 0;
+      overflow: hidden;
+    }
+    & .session-title {
+      display: block;
+      max-width: 100%;
+      min-width: 0;
+      margin: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      line-height: 1.35;
+    }
+    & .session-heading > p {
+      display: block;
+      max-width: 100%;
+      min-width: 0;
+      margin: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    & .session-controls {
+      grid-area: 1 / 3;
+      flex-wrap: nowrap;
+      min-width: 0;
+    }
+    & .session-cluster {
+      flex-wrap: nowrap;
+    }
+    & .session-controls .session-hbtn,
+    & .session-controls > button {
+      flex: 0 0 auto;
+    }
+
+    /* Aviso de asalto: icono, texto recortado y botones en un renglón. */
+    & .session-banner[data-tone="blood"] {
+      flex-wrap: nowrap;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 4px;
+      padding: 4px 6px;
+      font-size: 0.72rem;
+    }
+    & .session-banner[data-tone="blood"] .session-banner-body {
+      min-width: 0;
+    }
+    & .session-banner[data-tone="blood"] .session-banner-body > span:last-child {
+      display: block;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      line-height: 17px;
+    }
+    & .session-banner[data-tone="blood"] .session-banner-actions {
+      flex: none;
+      flex-wrap: nowrap;
+      gap: 4px;
+      width: auto;
+    }
+    & .session-banner[data-tone="blood"] .session-banner-actions > button {
+      height: 40px;
+      min-height: 40px;
+      padding: 0 8px;
+      font-size: 0.72rem;
+      white-space: nowrap;
+    }
+
+    /* Preguntar al GM: botón redondo sobre la historia y panel opaco de
+       borde a borde, con la lista desplazándose y el formulario a la vista. */
+    & .cine-chat {
+      position: relative;
+    }
+    & [data-ask-dock] {
+      position: absolute;
+      inset: 0 12px auto;
+      width: auto;
+      height: 100%;
+      z-index: 20;
+      overflow: clip;
+      pointer-events: none;
+    }
+    & [data-ask-dock] > button {
+      position: absolute;
+      top: 8px;
+      right: 0;
+      z-index: 1;
+      flex: 0 0 40px;
+      justify-content: center;
+      width: 40px;
+      min-width: 40px;
+      max-width: 40px;
+      height: 40px;
+      min-height: 40px;
+      max-height: 40px;
+      padding: 0;
+      overflow: visible;
+      border: 1px solid var(--material-edge, var(--color-stone-700));
+      border-radius: 9999px;
+      color: var(--color-stone-100);
+      background: var(--material-paper, var(--color-stone-950));
+      pointer-events: auto;
+    }
+    & [data-ask-dock] > button .eyebrow,
+    & [data-ask-dock] > button > svg:not(.animate-spin) {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+    & [data-ask-dock] > button > span:first-child {
+      width: 20px;
+      height: 20px;
+      flex: none;
+    }
+    & [data-ask-dock] > button .count-pop {
+      position: absolute;
+      top: 0;
+      right: 1px;
+      font-size: 0.5625rem;
+      line-height: 1;
+      color: var(--color-amber-300);
+      pointer-events: none;
+    }
+    & [data-ask-dock] > button > svg.animate-spin {
+      position: absolute;
+      right: 1px;
+      bottom: 1px;
+      width: 12px;
+      height: 12px;
+      color: var(--color-amber-300);
+    }
+    & [data-ask-dock] > div {
+      position: absolute;
+      top: 56px;
+      right: 0;
+      left: 0;
+      width: auto;
+      max-height: min(28rem, calc(100% - 56px));
+      overflow: hidden;
+      border: 1px solid var(--material-edge, var(--color-stone-700));
+      border-radius: 0.9rem;
+      color: var(--color-stone-100);
+      background: var(--material-paper, var(--color-stone-950));
+      box-shadow: 0 16px 40px var(--color-stone-950);
+      pointer-events: auto;
+    }
+
+    /* El escritorio de la mesa: todo lo de abajo, compacto y sin holguras. */
+    & .session-desk {
+      flex: 0 1 auto;
+      min-height: 0;
+      padding: 4px 8px;
+    }
+    & .session-desk-body {
+      flex: 0 1 auto;
+      min-height: 0;
+    }
+    & .session-compose-notices {
+      flex: 0 1 auto;
+      min-height: 0;
+      overflow-y: auto;
+      overscroll-behavior: contain;
+    }
+    & .session-compose-entry {
+      flex: 0 0 auto;
+    }
+    & [data-tour="composer-modes"] {
+      flex-wrap: nowrap;
+      gap: 4px;
+      margin-bottom: 4px;
+    }
+    & .session-mode {
+      flex: 1 1 0;
+      justify-content: center;
+      min-width: 0;
+      height: 40px;
+      min-height: 40px;
+      gap: 4px;
+      padding: 0 4px;
+      font-size: 0.6875rem;
+      white-space: nowrap;
+    }
+    & .session-mode > span[aria-hidden] {
+      width: 18px;
+      height: 18px;
+      flex: none;
+    }
+    & .session-well {
+      flex-wrap: nowrap;
+      gap: 6px;
+      padding: 4px 6px;
+    }
+    & .session-well textarea {
+      flex: 1 1 auto;
+      min-width: 0;
+      height: 2.25rem;
+      min-height: 2.25rem;
+      max-height: 7.5rem;
+      padding: 4px 6px;
+    }
+    & .session-well > button.session-deskbtn {
+      flex: 0 0 40px;
+      width: 40px;
+      height: 40px;
+      min-height: 40px;
+    }
+    & .session-well textarea::placeholder {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    & .session-well textarea:placeholder-shown {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    /* La historia toma lo que sobra (la app ya le pone su piso de 4.5rem).
+       La mano abierta cede primero y se desplaza por dentro; la recogida no
+       se encoge. Vale también para la mano de los enemigos. */
+    & .hand {
+      flex: 0 1000 auto;
+      min-height: 44px;
+      max-height: none;
+      margin-bottom: 4px;
+      overflow-y: auto;
+      overscroll-behavior: contain;
+    }
+
+    /* Encabezado de la mano abierta: puntos y botones en un renglón. */
+    & .hand-head {
+      align-items: center;
+      flex-wrap: nowrap;
+      min-width: 0;
+      height: 40px;
+      min-height: 40px;
+      gap: 5px;
+    }
+    & .hand-head::after {
+      display: none;
+    }
+    & .hand-head-side > * {
+      margin-block: 0;
+    }
+    & .hand-label {
+      margin-right: 5px;
+    }
+    & .hand-pip {
+      order: 0;
+      flex: 0 1 auto;
+      min-width: 0;
+      margin: 0;
+      padding: 2px 7px;
+      gap: 5px;
+      overflow: hidden;
+      border: 1px solid var(--cost);
+      font-size: 0.625rem;
+      font-weight: 600;
+      letter-spacing: 0;
+      white-space: nowrap;
+    }
+    & .hand-pip > span[aria-hidden] {
+      display: block;
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    & .hand-pip::before {
+      flex: none;
+      width: 7px;
+      height: 7px;
+    }
+    & .hand-pip[data-cost][data-used="true"] {
+      border-color: var(--hand-ink-mute);
+      background: none;
+      color: var(--hand-ink-mute);
+      font-weight: 400;
+      text-decoration-color: currentColor;
+    }
+    & .hand-head-side > button {
+      flex: 0 0 40px;
+      width: 40px;
+      min-width: 40px;
+      height: 40px;
+      margin: 0;
+    }
+    & .hand-head-side > button:first-of-type {
+      margin-left: auto;
+    }
+    & .hand:has(.hand-fold[aria-expanded="true"]) .hand-label {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+
+    /* Franja recogida: 44 px, sin ayuda ni personalizar. El marco y el
+       dorado viven en el encabezado; las reacciones van en flujo encima. */
+    & .hand:has(.hand-fold[aria-expanded="false"]) {
+      display: flex;
+      flex-direction: column;
+      flex: 0 0 auto;
+      min-height: 44px;
+      max-height: 40dvh;
+      margin-bottom: 4px;
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      border: 0;
+      border-radius: 0;
+      background: none;
+      box-shadow: none;
+    }
+    & .hand:has(.hand-fold[aria-expanded="false"]) .hand-head {
+      order: 2;
+      position: sticky;
+      bottom: 0;
+      z-index: 2;
+      flex: 0 0 auto;
+      height: 44px;
+      min-height: 44px;
+      padding: 0 44px 0 4px;
+      border: 1px solid var(--color-stone-700);
+      border-radius: 0.75rem;
+      background: var(--hand-panel), var(--color-stone-950);
+    }
+    & .hand:has(.hand-fold[aria-expanded="false"]) .hand-react {
+      order: 1;
+      position: relative;
+      z-index: 1;
+      flex: 0 0 auto;
+      margin: 0 0 4px;
+    }
+    & .hand:has(.hand-fold[aria-expanded="false"]) .hand-react-chip {
+      min-height: 40px;
+    }
+    & .hand:has(.hand-fold[aria-expanded="false"]) .hand-head-side > button:not(.hand-fold) {
+      display: none;
+    }
+    /* El botón real también ocupa la franja: el ::after solo remata el área
+       táctil cuando un navegador no deja pulsar un pseudo-elemento. */
+    & .hand:has(.hand-fold[aria-expanded="false"]) .hand-fold {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      justify-content: flex-end;
+      width: auto;
+      height: auto;
+      margin: 0;
+      padding: 0 12px;
+      border-radius: inherit;
+    }
+    & .hand:has(.hand-fold[aria-expanded="false"]) .hand-label,
+    & .hand:has(.hand-fold[aria-expanded="false"]) .hand-pip {
+      position: relative;
+      z-index: 3;
+      pointer-events: none;
+    }
+    & .hand:has(.hand-fold[aria-expanded="false"]) .hand-fold::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      border-radius: inherit;
+    }
+    & .hand:has(.hand-fold[aria-expanded="false"]) .hand-suggest-ask {
+      position: relative;
+      z-index: 4;
+    }
+    & .hand:has(.hand-fold[aria-expanded="false"]) .hand-label {
+      font-size: 0.625rem;
+      white-space: nowrap;
+    }
+    /* Con el botón de sugerencias también en la franja, el nombre cede su sitio. */
+    & .hand:has(.hand-fold[aria-expanded="false"]):has(.hand-suggest-ask) .hand-label {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+
+    /* En mi turno la franja se enciende en dorado. */
+    &:has(.session-banner-actions > button:not([data-banner-lead])) .hand:has(.hand-fold[aria-expanded="false"]) .hand-head {
+      border-color: var(--color-amber-500);
+      box-shadow: inset 0 0 0 1px var(--color-amber-500);
+    }
+    &:has(.session-banner-actions > button:not([data-banner-lead])) .hand:has(.hand-fold[aria-expanded="false"]) .hand-label {
+      color: var(--color-amber-200);
+    }
+
+    /* Apuntar: la carta manda; Atrás, Editar y Jugar siempre abajo. */
+    /* Doble atributo para ganar al max-height:none de la mano abierta. */
+    & .hand[data-aim][data-aim] {
+      max-height: clamp(15rem, calc(100dvh - 540px), 22rem);
+      overflow-x: hidden;
+      overflow-y: auto;
+    }
+    & .hand[data-aim] .hand-head {
+      display: none;
+    }
+    & .hand[data-aim] .hand-row[data-said] {
+      display: none;
+    }
+    & .hand[data-aim] .hand-aim {
+      margin-top: 0;
+      padding: 6px;
+    }
+    /* Sin cajas intermedias, el pie se pega al borde visible de la mano. */
+    & .hand[data-aim] .hand-aim-foot,
+    & .hand[data-aim] .hand-aim-say {
+      display: contents;
+    }
+    & .hand[data-aim] .hand-aim-send {
+      position: sticky;
+      bottom: 0;
+      z-index: 5;
+      padding: 0.25rem 0 0.375rem;
+      border-top: 1px solid var(--hand-panel-rule);
+      background: var(--hand-panel), var(--color-stone-950);
+    }
+
+    /* Combate: la mano vive bajo el mapa; en pantallas bajas el mapa cede. */
+    & .board-hand-dock > .session-hand-host > .hand {
+      max-height: none;
+      margin-bottom: 4px;
+      overflow: visible;
+    }
+    & .board-dock > .board-panel:has(> .board-hand-dock .hand) > .board-view {
+      min-height: 200px;
+    }
+    @media (max-height: 700px) {
+      & .board-dock > .board-panel:has(> .board-hand-dock .hand) > .board-view {
+        min-height: 150px;
+      }
+    }
+
+    /* En teléfonos de 400 a 420 px los puntos se aprietan para que sus palabras quepan. */
+    @media (max-width: 420.98px) {
+      & .hand-pip {
+        padding: 2px 4px;
+        gap: 3px;
+      }
+    }
+
+    /* Bajo 400 px los puntos se aprietan, pero no se encogen de forma. */
+    @media (max-width: 399px) {
+      & .hand-head {
+        gap: 2px;
+      }
+      & .hand-label {
+        letter-spacing: 0;
+        margin-right: 4px;
+      }
+      & .hand-pip {
+        padding: 2px 3px;
+        gap: 2px;
+      }
+      & .hand:has(.hand-fold[aria-expanded="true"]) .hand-head-side > button {
+        flex: 0 0 36px;
+        width: 36px;
+        min-width: 36px;
+        height: 40px;
+      }
+    }
+
+    /* Bajo 360 px, con la mano recogida el nombre cede su sitio a los puntos. */
+    @media (max-width: 359.98px) {
+      & .hand:has(.hand-fold[aria-expanded="false"]) .hand-label {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+        white-space: nowrap;
+      }
+    }
+
+    /* Con menos movimiento la jugada avisa igual, sin mover nada. */
+    @media (prefers-reduced-motion: reduce) {
+      & .hand-played {
+        animation: odm-mano-jugada 1ms linear both;
+      }
+    }
+  }
+
+  /* Pestañas compactas; con letra grande manda la barra de la app. */
+  html:root:not([data-text-size="large"]) .theme-table.cine-stage:has(.hand, .session-banner[data-tone="blood"]):not(:has(.session-desk[data-keyboard])) {
+    & nav.cine-bottombar {
+      padding: 2px 4px 4px;
+    }
+    & nav.cine-bottombar > button {
+      height: 56px;
+      min-height: 56px;
+      gap: 2px;
+      padding-block: 4px;
+    }
+    & nav.cine-bottombar .rail-glyph {
+      width: 30px;
+      height: 30px;
+    }
+    & nav.cine-bottombar .tab-more-diamonds {
+      height: 30px;
+    }
+    & nav.cine-bottombar > button > span:last-child {
+      flex: none;
+      font-size: min(0.625rem, 2.9vw);
+      line-height: 1.4;
+    }
+  }
+
+  /* Los avisos de 1 ms también con el teclado: al cerrarse se vuelven a
+     disparar, pero cambiar() ignora el mismo lugar. */
+  html:root .theme-table.cine-stage:has(.hand, .session-banner[data-tone="blood"]) {
+    & .session-compose-hand > .session-hand-host {
+      animation: odm-mano-mesa 1ms linear 1 both;
+    }
+    & .board-hand-dock > .session-hand-host {
+      animation: odm-mano-combate 1ms linear 1 both;
+    }
+  }
+
+  /* Letra grande: se devuelve a la app lo que no debe ir en un renglón. */
+  html:root[data-text-size="large"] .theme-table.cine-stage:has(.hand, .session-banner[data-tone="blood"]):not(:has(.session-desk[data-keyboard])) {
+    & header.cine-header {
+      grid-template-columns: 2.5rem minmax(0, 1fr);
+      flex-wrap: wrap;
+    }
+    & .session-controls {
+      grid-area: 2 / 1 / auto / -1;
+      flex-wrap: wrap;
+      width: 100%;
+    }
+    & .session-banner[data-tone="blood"] {
+      flex-wrap: wrap;
+    }
+    & .session-banner[data-tone="blood"] .session-banner-actions {
+      width: 100%;
+    }
+    & .hand-pip {
+      flex: 0 1 auto;
+      min-width: 0;
+    }
+    & .hand-pip > span[aria-hidden] {
+      display: block;
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    & .hand:has(.hand-fold[aria-expanded="false"]) .hand-label {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+  }
+
+  /* El ajuste de "menos movimiento" también puede venir del tema. */
+  html:root[data-effects="low"] .theme-table.cine-stage:has(.hand, .session-banner[data-tone="blood"]):not(:has(.session-desk[data-keyboard])) .hand-played {
+    animation: odm-mano-jugada 1ms linear both;
+  }
+
+  @supports (field-sizing: content) {
+    html:root .theme-table.cine-stage:has(.hand, .session-banner[data-tone="blood"]) .session-well textarea {
+      field-sizing: content;
+      height: auto;
+      min-height: 2.25rem;
+      max-height: 7.5rem;
+    }
+  }
+
+  /* Mapa despejado: el HUD y el turno ocupan lo justo, en la mesa y ampliado. */
+  html:root :is(
+    .theme-table.cine-stage:has(.hand, .session-banner[data-tone="blood"]) .board-view,
+    .cine-tabletop .board-view
+  ) {
+    & .board-turn-hud {
+      max-width: calc(100% - 1rem);
+    }
+    & .board-turn-hud > .board-glass {
+      margin-top: 0;
+      padding: 0.0625rem 0.4375rem;
+      white-space: nowrap;
+      font-size: var(--text-caps);
+      line-height: 1.45;
+    }
+    & .board-turn-hud > .turn-hud-pips {
+      margin-top: 0;
+    }
+    & .board-endturn {
+      gap: 0.5rem;
+    }
+    & .board-endturn > button {
+      flex: none;
+      min-height: 2.5rem;
+    }
+    & .board-endturn > button:has(.board-undo-word) {
+      justify-content: center;
+      width: 2.5rem;
+      min-width: 2.5rem;
+      height: 2.5rem;
+      min-height: 2.5rem;
+      padding: 0;
+    }
+    & .board-endturn .board-undo-word {
+      display: none;
+    }
+    & .board-endturn > [role="status"] {
+      flex: 0 1 14rem;
+      min-width: 0;
+    }
+    & .board-endturn-key {
+      padding: 0.125rem 0.5rem;
+    }
+    & .board-endturn-key > span {
+      display: block;
+      width: min-content;
+      min-width: 6.2em;
+      margin-inline: auto;
+      font-size: var(--text-caps);
+      letter-spacing: 0.04em;
+      line-height: 1.2;
+      text-align: center;
+    }
+  }
+
+  /* El renglón de arriba ya dice de quién es el turno; la placa dice quién. */
+  html:root .theme-table.cine-stage:has(.hand, .session-banner[data-tone="blood"]) .board-view {
+    & .board-turn-hud > .board-eyebrow {
+      display: none;
+    }
+    & .board-turn-hud .turn-hud-who {
+      display: inline;
+    }
+  }
+}
