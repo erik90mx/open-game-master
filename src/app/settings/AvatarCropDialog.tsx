@@ -3,7 +3,7 @@
 import * as Dialog from "@radix-ui/react-dialog";
 import { returnFocus } from "@/components/ui/return-focus";
 import { Loader2, Upload, X, ZoomIn } from "lucide-react";
-import { useCallback, useId, useRef, useState } from "react";
+import { useCallback, useEffect, useId, useRef, useState } from "react";
 import Cropper, { type Area } from "react-easy-crop";
 import { ui } from "@/lib/ui";
 import { cn } from "@/lib/cn";
@@ -24,7 +24,7 @@ export type UploadedImage = {
 // The translator's shape (src/lib/story-window.ts): `t` comes in first.
 type T = (key: string, vars?: Record<string, string | number>) => string;
 
-async function cropToSquare(t: T, imageSrc: string, area: Area): Promise<{ dataUrl: string; type: string }> {
+async function cropToSquare(t: T, imageSrc: string, area: Area): Promise<{ blob: Blob; dataUrl: string; type: string }> {
   const image = await new Promise<HTMLImageElement>((resolve, reject) => {
     const element = new Image();
     element.onload = () => resolve(element);
@@ -41,17 +41,23 @@ async function cropToSquare(t: T, imageSrc: string, area: Area): Promise<{ dataU
   context.drawImage(image, area.x, area.y, area.width, area.height, 0, 0, 512, 512);
   // WebP, or JPEG where the browser cannot write it (src/lib/image-encode.ts).
   const { blob, type } = await exportCanvas(canvas, { quality: 0.9 });
-  return { dataUrl: await blobToDataUrl(blob), type };
+  return { blob, dataUrl: await blobToDataUrl(blob), type };
 }
 
 export function AvatarCropDialog({
   title,
   onUploaded,
   onClose,
+  save,
+  file,
+  maxMegabytes,
 }: {
   title: string;
-  onUploaded: (image: UploadedImage) => void;
+  onUploaded?: (image: UploadedImage) => void;
   onClose: () => void;
+  save?: (picture: { blob: Blob; type: string; name: string }) => Promise<void>;
+  file?: File;
+  maxMegabytes?: number;
 }) {
   const t = useT();
   const [source, setSource] = useState("");
@@ -68,6 +74,25 @@ export function AvatarCropDialog({
     setAreaPixels(croppedAreaPixels);
   }, []);
 
+  useEffect(() => {
+    if (!file) {
+      return;
+    }
+    let active = true;
+    // Deferred a tick: pickFile sets state, which an effect must not do
+    // synchronously.
+    void Promise.resolve().then(() => {
+      if (active) {
+        void pickFile(file);
+      }
+    });
+    return () => {
+      active = false;
+    };
+    // Only the picture the dialog opened on; re-picking it would reset the crop.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [file]);
+
   async function pickFile(file: File | undefined) {
     if (!file) {
       return;
@@ -76,36 +101,52 @@ export function AvatarCropDialog({
       setError(t("Only PNG, JPEG, and WebP images are supported."));
       return;
     }
-    if (file.size > 8 * 1024 * 1024) {
-      setError(t("Image is larger than 8MB."));
+    if (file.size > (maxMegabytes ?? 8) * 1024 * 1024) {
+      setError(
+        maxMegabytes === undefined
+          ? t("Image is larger than 8MB.")
+          : t("Image is larger than {size}MB.", { size: maxMegabytes }),
+      );
       return;
     }
     setError("");
     setFileName(file.name);
+    setAreaPixels(null);
     setSource(await blobToDataUrl(file));
     setCrop({ x: 0, y: 0 });
     setZoom(1);
   }
 
-  async function save() {
+  async function confirmCrop() {
     if (!source || !areaPixels) {
       return;
     }
     setBusy(true);
     setError("");
     try {
-      const { dataUrl, type } = await cropToSquare(t, source, areaPixels);
+      const { blob, dataUrl, type } = await cropToSquare(t, source, areaPixels);
+      const name = fileName || "avatar";
+      if (save) {
+        try {
+          await save({ blob, type, name });
+        } catch (error) {
+          setError(error instanceof Error ? error.message : t("Could not process the image."));
+          return;
+        }
+        onClose();
+        return;
+      }
       const response = await fetch("/api/upload", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ dataUrl, name: fileName || "avatar", type }),
+        body: JSON.stringify({ dataUrl, name, type }),
       });
       const data = await response.json().catch(() => ({}));
       if (!response.ok) {
         setError(data.error || t("Upload failed."));
         return;
       }
-      onUploaded(data as UploadedImage);
+      onUploaded?.(data as UploadedImage);
       onClose();
     } catch {
       setError(t("Could not process the image."));
@@ -154,7 +195,14 @@ export function AvatarCropDialog({
                   // The crop area takes focus and moves with the arrow keys;
                   // nothing said so, and it had no name to be found by.
                   cropperProps={{ "aria-label": t("Portrait framing"), "aria-describedby": hintId }}
-                  mediaProps={{ alt: "" }}
+                  mediaProps={{
+                    alt: "",
+                    onError: () => {
+                      setSource("");
+                      setAreaPixels(null);
+                      setError(t("Could not read the image."));
+                    },
+                  }}
                 />
               </div>
               <p id={hintId} className="mt-2 text-xs text-stone-400">
@@ -219,8 +267,8 @@ export function AvatarCropDialog({
               </button>
               <button
                 type="button"
-                onClick={save}
-                disabled={busy || !source}
+                onClick={confirmCrop}
+                disabled={busy || !source || !areaPixels}
                 className={ui.btnPrimary}
               >
                 {busy ? <Loader2 className="size-4 animate-spin" /> : null} {t("Save")}

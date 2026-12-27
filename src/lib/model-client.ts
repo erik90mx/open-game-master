@@ -188,15 +188,18 @@ export type ChatRequestOptions = {
   // the whole 4,096-token reply of the campaign's setup call thinking and
   // wrote no JSON.
   thinking?: boolean;
-  // As little thinking as the model allows. A model whose template reads
-  // reasoning_effort and has no thinking switch (gpt-oss) is sent "low":
-  // `thinking: false` alone reaches it as enable_thinking, which it ignores,
-  // and the claims reader on gpt-oss-20b wrote up to 4,011 tokens (52
-  // seconds) to answer a short form while the table waited (2026-10-23).
-  // The effort is written into the prompt's first tokens, so every call
-  // sends the same value (src/lib/dm/model.ts): a turn whose calls differed
-  // would make the server read the whole prompt again.
-  reasoningEffort?: "low";
+  // How much thinking to ask for. "low" is as little as the model allows:
+  // a model whose template reads reasoning_effort and has no thinking
+  // switch (gpt-oss) is sent "low". `thinking: false` alone reaches it as
+  // enable_thinking, which it ignores, and the claims reader on gpt-oss-20b
+  // wrote up to 4,011 tokens (52 seconds) to answer a short form while the
+  // table waited (2026-10-23). The effort is written into the prompt's
+  // first tokens, so every call sends the same value (src/lib/dm/model.ts):
+  // a turn whose calls differed would make the server read the whole prompt
+  // again. A higher effort is the caller's own knowledge of its model and
+  // goes out on Chat Completions whatever the knob map says, unless the
+  // field is already set or was refused before.
+  reasoningEffort?: "low" | "medium" | "high" | "max";
   // The most reasoning this call may stream, in characters, before it is cut
   // and the same call asked again without thinking. Unset, no limit: the
   // server's own budget (llama-server --reasoning-budget) applies. Ollama has
@@ -1461,14 +1464,17 @@ async function requestCustomMessageNow(
       }
     }
     // A call on a template that thinks by effort, not by a switch
-    // (readReasoningKnob): "low" is the least it does.
+    // (readReasoningKnob): "low" is the least it does. A higher effort is
+    // the caller's own knowledge of its model, so the knob map does not
+    // gate it.
+    const effort = options.reasoningEffort;
     if (
-      options.reasoningEffort &&
-      caps.allowTemplateKwargs &&
+      effort &&
       requestPayload.reasoning_effort === undefined &&
-      reasoningKnobs.get(routeKey) === "effort"
+      !dropped.has("reasoning_effort") &&
+      (effort !== "low" || (caps.allowTemplateKwargs && reasoningKnobs.get(routeKey) === "effort"))
     ) {
-      requestPayload.reasoning_effort = options.reasoningEffort;
+      requestPayload.reasoning_effort = effort;
     }
     // A call that may only narrate keeps the tools in its prompt, so the
     // server's reading of them holds, and a model that wants one more writes
