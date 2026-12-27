@@ -12,6 +12,7 @@
 // Pure logic; src/app/campaigns/[campaignId]/DiceOverlay.tsx drives it.
 
 import type { RollAttacker, RollKind, RollVisibility } from "@/lib/db/rolls";
+import type { DiceLook } from "@/lib/dice/dice-look";
 
 // The fields of a stored roll (src/lib/db/rolls.ts) the stage reads. A roll a
 // seat may not see arrives redacted (src/lib/dm/viewer.ts): no total, hidden.
@@ -35,6 +36,8 @@ export type StageEntry<R extends StageRoll = StageRoll> = {
   group: number;
   // The dice to throw, or null when this roll is shown without a throw.
   notations: string[] | null;
+  // Each die's own look in throw order; null is the player's.
+  looks?: readonly (DiceLook | null)[];
 };
 
 // The most throws kept waiting. An Extra Attack (two to-hits, two damages)

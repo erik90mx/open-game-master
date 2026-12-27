@@ -2423,9 +2423,6 @@
     "components/ui/DateTimePicker.tsx": [
       "Hour"
     ],
-    "components/ui/Dialog.tsx": [
-      "Close"
-    ],
     "components/ui/DiamondStepper.tsx": [
       "Steps"
     ],
@@ -2442,9 +2439,6 @@
     ],
     "components/ui/PromptDialog.tsx": [
       "Cancel"
-    ],
-    "components/ui/Sheet.tsx": [
-      "Close"
     ]
   }
 }

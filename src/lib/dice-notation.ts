@@ -46,3 +46,20 @@ export function percentileNotation(values: readonly number[]): string {
   const ones = values.map((value) => value % 10 || 10);
   return `${values.length}d100+${values.length}d10@${[...tens, ...ones].join(",")}`;
 }
+
+// One box.roll string for several terms, so their dice are thrown together.
+export function joinNotations(notations: readonly string[]): string {
+  const heads: string[] = [];
+  const values: string[] = [];
+  for (const notation of notations) {
+    const at = notation.lastIndexOf("@");
+    if (at < 0) {
+      heads.push(notation);
+      continue;
+    }
+    heads.push(notation.slice(0, at));
+    values.push(notation.slice(at + 1));
+  }
+  const head = heads.join("+");
+  return values.length ? `${head}@${values.join(",")}` : head;
+}

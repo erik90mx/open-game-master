@@ -1,8 +1,9 @@
 "use client";
 
 import { useCallback, useEffect, useRef } from "react";
-import { rollToDiceBoxNotation } from "@/lib/dice-notation";
-import { DICE_TRAY_LIGHT, diceLookKey, diceLookTheme } from "@/lib/dice/dice-look";
+import { joinNotations, rollToDiceBoxNotation } from "@/lib/dice-notation";
+import { DICE_TRAY_LIGHT, diceLookKey, diceLookTheme, type DiceLook } from "@/lib/dice/dice-look";
+import { dressDice } from "@/lib/dice/dice-dress";
 import { playDieHit } from "@/lib/dice/dice-sound";
 import { thickenNumberOutlines } from "@/lib/dice/dice-number-outline";
 import {
@@ -13,6 +14,7 @@ import {
   settleWithin,
   trayBuildAllowed,
   type CapturedListener,
+  type Settled,
 } from "@/lib/dice/dice-box-lifecycle";
 import { holdAfterShown, placeRoll, toastShows, trimStage, type OpenAction, type StageEntry } from "@/lib/dice/roll-stage-logic";
 import { hydrateDiceLook, useDiceLook } from "@/lib/dice/dice-look-store";
@@ -53,7 +55,13 @@ type DiceBoxInstance = {
 // initialize(), which the library never removes on its own.
 type Tray = { box: DiceBoxInstance; listeners: CapturedListener[]; overlay: Window | null; disposed?: boolean };
 
-export type OverlayRoll = { roll: StoredRoll; source: string; seq: number };
+export type OverlayRoll = {
+  roll: StoredRoll;
+  source: string;
+  seq: number;
+  // Each die's own look in the order the roll lists them; null is the player's.
+  looks?: readonly (DiceLook | null)[];
+};
 
 // The native HWND covers web canvases; an owned transparent layer preserves the same renderer.
 function foregroundDice(canvas?: HTMLCanvasElement): Window | null {
@@ -258,7 +266,7 @@ export function DiceOverlay({
       onStageRef.current({ roll: next.roll, source: next.source, seq: next.seq });
     };
     try {
-      const thrown = next.notations ? await throwDice(next.notations, show) : false;
+      const thrown = next.notations ? await throwDice(next.notations, show, next.looks) : false;
       // Not thrown, or a throw that never landed: the roll still happened,
       // and the toast is where its number shows.
       show();
@@ -276,13 +284,18 @@ export function DiceOverlay({
 
     // Throws the dice and calls `landed` when the last of them lands, before
     // the beat it stays on screen. True when any dice were thrown (and held).
-    async function throwDice(notations: readonly string[], landed: () => void): Promise<boolean> {
+    async function throwDice(
+      notations: readonly string[],
+      landed: () => void,
+      looks?: readonly (DiceLook | null)[],
+    ): Promise<boolean> {
       markTray(overlayRef.current, "rolling");
       window.clearTimeout(idleTimerRef.current);
       idleTimerRef.current = 0;
       let tray: Tray | null = null;
       let wedged = false;
       let thrown = false;
+      let undress: (() => void) | null = null;
       try {
         const box = await ensureBox();
         tray = trayRef.current;
@@ -295,8 +308,16 @@ export function DiceOverlay({
             const themed = await settleWithin(box.updateConfig(diceLookTheme(lookRef.current)), DICE_ROLL_DEADLINE_MS);
             if (themed === "done") themedRef.current = wanted;
           }
-          for (const [index, notation] of notations.entries()) {
-            const settled = await settleWithin(box.roll(notation), DICE_ROLL_DEADLINE_MS);
+          const throwNotations = looks ? [joinNotations(notations)] : notations;
+          for (const [index, notation] of throwNotations.entries()) {
+            if (looks) undress = await dressDice(box, looks);
+            let settled: Settled;
+            try {
+              settled = await settleWithin(box.roll(notation), DICE_ROLL_DEADLINE_MS);
+            } finally {
+              undress?.();
+              undress = null;
+            }
             if (settled !== "done") {
               wedged = true;
               break;
@@ -305,7 +326,7 @@ export function DiceOverlay({
               break;
             }
             thrown = true;
-            if (index === notations.length - 1) landed();
+            if (index === throwNotations.length - 1) landed();
             await pause(holdAfterShown(true, queueRef.current.length));
           }
         }
@@ -313,6 +334,7 @@ export function DiceOverlay({
         // A wedged animation must never block the game.
         wedged = true;
       } finally {
+        undress?.();
         // The clear always runs now (issue 668). A throw that failed or never
         // finished takes its whole tray with it: the library may be stuck
         // mid-frame, and removing the canvas is the only clear that cannot
@@ -432,7 +454,7 @@ export function DiceOverlay({
       if (!notations && !toastShows(entry.roll)) {
         continue;
       }
-      queueRef.current.push({ seq: entry.seq, roll: entry.roll, source: entry.source, at: now, group: placed.group, notations });
+      queueRef.current.push({ seq: entry.seq, roll: entry.roll, source: entry.source, at: now, group: placed.group, notations, looks: entry.looks });
     }
     queueRef.current = trimStage(queueRef.current, now, playingRef.current);
     void pump();

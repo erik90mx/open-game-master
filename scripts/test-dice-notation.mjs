@@ -1,7 +1,7 @@
 // The 3D-dice notation mapper must reproduce server rolls exactly.
 import assert from "node:assert/strict";
 import { rollExpression } from "../src/lib/dice.ts";
-import { percentileNotation, rollToDiceBoxNotation } from "../src/lib/dice-notation.ts";
+import { joinNotations, percentileNotation, rollToDiceBoxNotation } from "../src/lib/dice-notation.ts";
 
 let passed = 0;
 function test(name, fn) {
@@ -59,6 +59,13 @@ test("multiple terms produce multiple notations", () => {
   const result = rollExpression("1d20+2d6+1");
   const notations = rollToDiceBoxNotation(result);
   assert.equal(notations.length, 2);
+});
+
+test("joinNotations throws every term in one string, percentile included", () => {
+  assert.equal(joinNotations(["2d12@7,4", "1d6@3"]), "2d12+1d6@7,4,3");
+  assert.equal(joinNotations([percentileNotation([57]), "1d6@3"]), "1d100+1d10+1d6@50,7,3");
+  assert.equal(joinNotations([percentileNotation([57, 3])]), "2d100+2d10@50,100,7,3");
+  assert.equal(joinNotations(["1d20@12"]), "1d20@12");
 });
 
 test("unsupported homebrew sides skip animation", () => {
