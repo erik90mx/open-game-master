@@ -260,6 +260,8 @@
     "lib/help/monster-block-text.ts#str-eq": [["key",1,"the pack row's own name for walking speed"]],
     "lib/workshop/copy-link-logic.ts#str-key": [["key",1,"the content routes' kind names (fixed choice)"]],
     "app/api/content/[kind]/[slug]/route.ts#str-list": [["english-source",1,"Russian localization: fixed UI labels, codes, source-prose formats and exact read witnesses; existing mechanics and authored values are unchanged."]],
+    "app/campaigns/[campaignId]/calendar-date-text.ts#re-word": [["display",2,"display-only translation of the English calendar date the DB stores"]],
+    "app/campaigns/[campaignId]/calendar-date-text.ts#str-list": [["display",4,"display-only calendar day/month/part/season word lists in translateCalendarDate"]],
     "app/campaigns/[campaignId]/MessageParts.tsx#str-split": [["display",2,"Known stored system-note templates, marker-qualified joins and fixed plural count words; display only, literal names/backstories preserved; no engine facts inferred."]],
     "app/characters/builder/tool-count-logic.ts#str-eq": [["english-source",1,"Known built-in tool-choice category ids; plural read labels only, canonical choices preserved."]],
     "app/characters/builder/tool-count-logic.ts#str-split": [["english-source",1,"Known built-in tool-choice category ids; plural read labels only, canonical choices preserved."]],
@@ -653,7 +655,8 @@
     "app/campaigns/[campaignId]/BoardChrome.tsx#toUpperCase": [["display",1,"initial"]],
     "app/campaigns/[campaignId]/BoardFx.tsx#str-eq": [["key",1,"UI: ids, fixed choices, DOM and keyboard names, stored values"]],
     "app/campaigns/[campaignId]/BoardIntent.tsx#str-key": [["key",1,"UI: ids, fixed choices, DOM and keyboard names, stored values"]],
-    "app/campaigns/[campaignId]/BoardPanelParts.tsx#str-eq": [["key",6,"UI: ids, fixed choices, DOM and keyboard names, stored values"]],
+    "app/campaigns/[campaignId]/BoardCameraControls.tsx#str-eq": [["key",1,"UI: ids, fixed choices, DOM and keyboard names, stored values"]],
+    "app/campaigns/[campaignId]/BoardPanelParts.tsx#str-eq": [["key",5,"UI: ids, fixed choices, DOM and keyboard names, stored values"]],
     "app/campaigns/[campaignId]/BoardStage.tsx#str-eq": [["key",2,"UI: ids, fixed choices, DOM and keyboard names, stored values"]],
     "app/campaigns/[campaignId]/BoardStage.tsx#str-key": [["key",3,"UI: ids, fixed choices, DOM and keyboard names, stored values"]],
     "app/campaigns/[campaignId]/BoardStage.tsx#toUpperCase": [["display",1,"initial"]],
@@ -4410,7 +4413,7 @@
         "display-only calendar year/day boundary in translateCalendarClause"
       ]
     ],
-    "app/campaigns/[campaignId]/MessageParts.tsx#re-word": [["display",89,"display-only translation of DB-stored English system note and player action templates"],["display",9,"Known stored system-note templates, marker-qualified joins and fixed plural count words; display only, literal names/backstories preserved; no engine facts inferred."]],
+    "app/campaigns/[campaignId]/MessageParts.tsx#re-word": [["display",87,"display-only translation of DB-stored English system note and player action templates"],["display",9,"Known stored system-note templates, marker-qualified joins and fixed plural count words; display only, literal names/backstories preserved; no engine facts inferred."]],
     "app/campaigns/[campaignId]/MessageParts.tsx#re-affix": [
       [
         "display",
@@ -4433,7 +4436,7 @@
         "display-only condition word lookup in translateConditionWord"
       ]
     ],
-    "app/campaigns/[campaignId]/MessageParts.tsx#str-list": [["display",4,"display-only calendar day/month/part/season word lists in translateCalendarClause"],["display",5,"Known stored system-note templates, marker-qualified joins and fixed plural count words; display only, literal names/backstories preserved; no engine facts inferred."]],
+    "app/campaigns/[campaignId]/MessageParts.tsx#str-list": [["display",5,"Known stored system-note templates, marker-qualified joins and fixed plural count words; display only, literal names/backstories preserved; no engine facts inferred."]],
     "components/SceneTitle.tsx#re-word": [
       [
         "display",
