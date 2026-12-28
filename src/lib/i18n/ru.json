@@ -23813,7 +23813,10 @@
     "fatigue {level}": "усталость {level}",
     "strife {level}": "смятение {level}",
     "rattled (no reactions)": "выбит из колеи (без реакций)",
-    "doomed (to die)": "обречён (на смерть)"
+    "doomed (to die)": "обречён (на смерть)",
+    "Close the book": "Закрыть книгу",
+    "{page} of {total}": "{page} из {total}",
+    "Nothing is written here yet.": "Здесь пока ничего не написано."
   },
   "contexts": {
     "Home": {
@@ -34321,6 +34324,15 @@
     },
     "Take back": {
       "feat.takeBack": "Забрать"
+    },
+    "Earlier": {
+      "book.page": "Назад"
+    },
+    "Later": {
+      "book.page": "Вперёд"
+    },
+    "Empty": {
+      "book.page": "Пусто"
     }
   },
   "plurals": {

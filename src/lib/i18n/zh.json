@@ -19102,6 +19102,9 @@
     "Later": {
       "book.page": "下一页"
     },
+    "Empty": {
+      "book.page": "空白"
+    },
     "blinded": {
       "workshop.option": "目盲"
     },

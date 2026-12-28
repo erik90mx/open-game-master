@@ -6,7 +6,6 @@ import { ChevronLeft, ChevronRight, X } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { cn } from "@/lib/cn";
 import { prefersReducedMotion } from "@/lib/effects-mode";
-import { interpolate } from "@/lib/i18n/translate";
 import { useT } from "@/lib/locale";
 
 // A painted book with turning pages, for reading something that has chapters
@@ -35,9 +34,7 @@ export function Book({
   entries: BookEntry[];
   startAt?: number;
 }) {
-  // Other catalogs use "Later" for time, not for turning a page.
-  const reader = useT();
-  const t = reader.locale === "zh" ? reader : interpolate;
+  const t = useT();
   const [index, setIndex] = useState(startAt);
   // The direction of a turn in flight, or null at rest.
   const [turning, setTurning] = useState<"forward" | "back" | null>(null);
@@ -136,7 +133,7 @@ export function Book({
               <ChevronLeft className="size-4" /> {t("Earlier", { context: "book.page" })}
             </button>
             <span className="font-display text-xs uppercase tracking-[0.14em] text-amber-200/80" aria-live="polite">
-              {entries.length ? t("{page} of {total}", { page: at + 1, total: entries.length }) : t("Empty")}
+              {entries.length ? t("{page} of {total}", { page: at + 1, total: entries.length }) : t("Empty", { context: "book.page" })}
             </span>
             <button type="button" onClick={() => turn("forward")} disabled={at >= last || Boolean(turning)} className="motion-press inline-flex items-center gap-1 rounded-lg border border-stone-600/60 bg-stone-900/60 px-3 py-1.5 disabled:opacity-40">
               {t("Later", { context: "book.page" })} <ChevronRight className="size-4" />
