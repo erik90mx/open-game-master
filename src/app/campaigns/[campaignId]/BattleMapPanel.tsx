@@ -96,7 +96,8 @@ import {
 } from "@/app/campaigns/[campaignId]/BoardChrome";
 import { IntentLayer } from "@/app/campaigns/[campaignId]/BoardIntent";
 import { BoardMapKey } from "@/app/campaigns/[campaignId]/BoardMapKey";
-import { BoardCameraControls, BoardKeyStrip, BoardOrderDialog, BoardOrderStrip, boardHintText, PlayAsStrip } from "@/app/campaigns/[campaignId]/BoardPanelParts";
+import { BoardCameraControls } from "@/app/campaigns/[campaignId]/BoardCameraControls";
+import { BoardKeyStrip, BoardOrderDialog, BoardOrderStrip, boardHintText, PlayAsStrip } from "@/app/campaigns/[campaignId]/BoardPanelParts";
 import type { StageToken } from "@/app/campaigns/[campaignId]/BoardStage";
 import { TakenOutStrip, TakeOutButton, useTakeOut, type Combatant } from "@/app/campaigns/[campaignId]/TakeOutOfFight";
 import type { TokenIntent } from "@/lib/battlemap/intent";

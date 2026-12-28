@@ -6,7 +6,7 @@ import { shareAction } from "@/components/share/share-action";
 import { passageCard } from "@/lib/share/specs-logic";
 import { pluralOf } from "@/lib/messages-logic";
 import { useCalendarReading } from "@/lib/dm/calendar-reading";
-import { storedDateWords } from "@/lib/dm/calendar-words";
+import { translateCalendarDate } from "@/app/campaigns/[campaignId]/calendar-date-text";
 import type { CalendarDefinition } from "@/lib/dm/calendar";
 import type { Locale } from "../../../lib/i18n/translate.ts";
 
@@ -116,27 +116,6 @@ export function translateDuration(t: T, raw: string): string {
     const base = unit.replace(/s$/, "");
     return hasPlural(t.locale ?? "en", `{count} ${base}`, `{count} ${base}s`) ? pluralOf(t)(`{count} ${base}`, `{count} ${base}s`, { count: Number(n) }) : t(Number(n) === 1 ? `{n} ${base}` : `{n} ${base}s`, { n });
   });
-}
-
-export function translateCalendarDate(t: T, raw: string, calendar?: CalendarDefinition | null): string {
-  if (hasMessage(t.locale, "{day} {month}, year {year}{suffix} ({time})")) return storedDateWords(t, raw, calendar);
-  const DAYS = ["Firstday", "Seconday", "Midweek", "Fourthday", "Fifthday", "Restday", "Midday"];
-  const MONTHS = [
-    "Deepwinter", "Frostmoon", "Thaw", "Greening", "Bloom", "Seedfall",
-    "Highsun", "Longlight", "Firstharvest", "Goldfall", "Leafturn", "Yearsend",
-    "First Month", "Second Month", "Third Month", "Fourth Month", "Fifth Month", "Sixth Month",
-    "Seventh Month", "Eighth Month", "Ninth Month", "Tenth Month", "Eleventh Month", "Twelfth Month",
-  ];
-  const PARTS = ["deep night", "before dawn", "morning", "midday", "afternoon", "evening", "night"];
-  const SEASONS = ["winter", "spring", "summer", "autumn"];
-  let dateStr = raw;
-  for (const d of DAYS) dateStr = dateStr.replace(new RegExp(`(?<!\\p{L})${d}(?!\\p{L})`, "gu"), t(d));
-  for (const m of MONTHS) dateStr = dateStr.replace(new RegExp(`(?<!\\p{L})${m}(?!\\p{L})`, "gu"), t(m));
-  dateStr = dateStr.replace(/(?<!\p{L})year (\d+)(?!\p{L})/gu, (_: string, y: string) => t("year {n}", { n: y }));
-  dateStr = dateStr.replace(/(?<!\p{L})Day (\d+)(?!\p{L})/gu, (_: string, d: string) => t("Day {n}", { n: d }));
-  for (const p of PARTS) dateStr = dateStr.replace(new RegExp(`, ${p}(?=,|$)`, "g"), `, ${t(p)}`);
-  for (const s of SEASONS) dateStr = dateStr.replace(new RegExp(`, ${s}(?=,|$)`, "g"), `, ${t(s)}`);
-  return dateStr;
 }
 
 function translateCalendarClause(t: T, raw: string, calendar?: CalendarDefinition | null): string {

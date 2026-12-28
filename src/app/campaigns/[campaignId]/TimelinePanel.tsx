@@ -8,7 +8,7 @@ import { GameIcon } from "@/components/ui/GameIcon";
 import { SectionHead } from "@/components/ui/SectionHead";
 import { cn } from "@/lib/cn";
 import { LoadFailed, PanelLoading } from "./PanelKit";
-import { translateCalendarDate } from "./MessageParts";
+import { translateCalendarDate } from "./calendar-date-text";
 import type { TimelineKind, TimelineRow } from "@/lib/dm/timeline-logic";
 import { useT } from "@/lib/locale";
 
