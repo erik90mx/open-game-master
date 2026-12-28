@@ -1086,8 +1086,9 @@ export function StoryPanel({
         </KitButton>
       ) : null}
       <div className="panel rounded-lg p-2.5">
+        {/* Most chapters are named when they close; one that already has a name shows it. */}
         <SectionHead
-          title={`${open?.act ? `${t("Act {act}", { act: romanNumeral(open.act) })}, ` : ""}${t("Chapter {n} in progress", { n: open?.index ?? closed.length + 1 })}`}
+          title={`${open?.act ? `${t("Act {act}", { act: romanNumeral(open.act) })}, ` : ""}${t("Chapter {n} in progress", { n: open?.index ?? closed.length + 1 })}${open?.title ? `: ${open.title}` : ""}`}
           glyph="tab-journal"
           className="mb-0"
         />
