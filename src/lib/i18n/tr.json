@@ -15835,7 +15835,9 @@
     "fatigue {level}": "yorgunluk {level}",
     "strife {level}": "buhran {level}",
     "rattled (no reactions)": "sarsılmış (tepki yok)",
-    "doomed (to die)": "lanetli yazgılı (ölecek)"
+    "doomed (to die)": "lanetli yazgılı (ölecek)",
+    "Close the book": "Kitabı kapat",
+    "Nothing is written here yet.": "Burada henüz hiçbir şey yazmıyor."
   },
   "contexts": {
     "Surface": {
@@ -18590,6 +18592,15 @@
     },
     "Take back": {
       "feat.takeBack": "Geri al"
+    },
+    "Earlier": {
+      "book.page": "Önceki"
+    },
+    "Later": {
+      "book.page": "Sonraki"
+    },
+    "Empty": {
+      "book.page": "Boş"
     }
   },
   "plurals": {

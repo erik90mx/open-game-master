@@ -15835,7 +15835,9 @@
     "fatigue {level}": "fatigue {level}",
     "strife {level}": "tourment {level}",
     "rattled (no reactions)": "déstabilisé (aucune réaction)",
-    "doomed (to die)": "condamné (à mourir)"
+    "doomed (to die)": "condamné (à mourir)",
+    "Close the book": "Fermer le livre",
+    "Nothing is written here yet.": "Rien n’est encore écrit ici."
   },
   "contexts": {
     "Surface": {
@@ -18591,6 +18593,15 @@
     },
     "Take back": {
       "feat.takeBack": "Reprendre"
+    },
+    "Earlier": {
+      "book.page": "Précédent"
+    },
+    "Later": {
+      "book.page": "Suivant"
+    },
+    "Empty": {
+      "book.page": "Vide"
     }
   },
   "plurals": {

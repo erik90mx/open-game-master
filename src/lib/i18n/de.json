@@ -15835,7 +15835,9 @@
     "fatigue {level}": "Ermüdung {level}",
     "strife {level}": "Zerrüttung {level}",
     "rattled (no reactions)": "aus der Fassung (keine Reaktionen)",
-    "doomed (to die)": "dem Untergang geweiht (wird sterben)"
+    "doomed (to die)": "dem Untergang geweiht (wird sterben)",
+    "Close the book": "Buch schließen",
+    "Nothing is written here yet.": "Hier steht noch nichts."
   },
   "contexts": {
     "Transcript": {
@@ -18593,6 +18595,15 @@
     },
     "Take back": {
       "feat.takeBack": "Zurücknehmen"
+    },
+    "Earlier": {
+      "book.page": "Zurück"
+    },
+    "Later": {
+      "book.page": "Weiter"
+    },
+    "Empty": {
+      "book.page": "Leer"
     }
   },
   "plurals": {

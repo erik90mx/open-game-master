@@ -15835,7 +15835,9 @@
     "fatigue {level}": "疲劳 {level}",
     "strife {level}": "心劫 {level}",
     "rattled (no reactions)": "慌乱（无反应）",
-    "doomed (to die)": "厄运（将死）"
+    "doomed (to die)": "厄运（将死）",
+    "Close the book": "合上书",
+    "Nothing is written here yet.": "这里还没有写下任何内容。"
   },
   "contexts": {
     "Surface": {
@@ -18590,6 +18592,15 @@
     },
     "Take back": {
       "feat.takeBack": "收回"
+    },
+    "Earlier": {
+      "book.page": "上一页"
+    },
+    "Later": {
+      "book.page": "下一页"
+    },
+    "Empty": {
+      "book.page": "空白"
     }
   },
   "plurals": {
