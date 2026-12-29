@@ -25,6 +25,9 @@ services:
       # Sin esto la app supone 16K de ventana ("muy poco para combates"). El modelo
       # tiene 1M; 128K es el tope que la app misma usa con proveedores hospedados.
       OPENAI_COMPAT_CONTEXT: "128000"
+      # Nivel de razonamiento: low, high o max. La app no trae ese ajuste; lo pone
+      # parche-esfuerzo en cada petición. Sin esta línea decide el proveedor.
+      OGM_ESFUERZO: max
       # La clave no va aquí: `docker inspect` la mostraría. Vive en server.env, fuera
       # del repositorio y con permisos 600; la app la lee de ahí porque el
       # OPENAI_COMPAT_API_KEY vacío del compose oficial cae a ese archivo.
@@ -44,10 +47,13 @@ services:
     # cambió ese código no se aplica y el juego arranca normal;
     # `docker compose logs | grep celular` dice qué hizo; para quitarlo, borrar
     # `command` y la línea de /odm-parche.
-    command: ["sh", "-c", "node /odm-parche/parche.mjs; exec node server.js"]
+    # parche-esfuerzo no toca archivos: se carga antes del servidor y, si falta o está
+    # roto, se salta. `docker compose logs | grep esfuerzo` dice qué hizo.
+    command: ["sh", "-c", "node /odm-parche/parche.mjs; node --check /odm-esfuerzo/esfuerzo.mjs 2>/dev/null && set -- --import /odm-esfuerzo/esfuerzo.mjs; exec node \"$$@\" server.js"]
     volumes:
       - ${HOME}/.config/open-game-master/server.env:/run/odm/server.env:ro
       - ./parche-celular:/odm-parche:ro
+      - ./parche-esfuerzo:/odm-esfuerzo:ro
   # Voz local. Sin ports ni depends_on: si la voz falla, el juego sigue; solo el
   # juego la alcanza.
   voz:
