@@ -220,6 +220,14 @@ export function listBlockedUserIds(userId: string): string[] {
   return rows.map((row) => row.blocked_user_id);
 }
 
+// Every directed block, for the second game's shared moderation list.
+export function listBlockPairs(): Array<[string, string]> {
+  const rows = getDatabase()
+    .prepare(`SELECT user_id, blocked_user_id FROM user_blocks`)
+    .all() as Array<{ user_id: string; blocked_user_id: string }>;
+  return rows.map((row) => [row.user_id, row.blocked_user_id]);
+}
+
 // True when either has blocked the other. Contact is refused both ways: a
 // block is meant to end the conversation, not to make it one-sided.
 export function contactBlocked(userA: string, userB: string): boolean {

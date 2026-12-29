@@ -27,6 +27,7 @@ const VERBATIM_ELEMENTS = new Set(["code", "kbd", "pre", "samp", "style", "scrip
 // would change; anything else goes through t().
 const SAME_EVERYWHERE = [
   /^(?:Open Game Master|WorldForge|Discord|ComfyUI|Kokoro|Open5e)$/, // names of programs and services
+  /^DH$/, // the second game's short name, beside "5e" on the game switch
   /^Copyright \(c\) \d{4} [\p{L} ]+$/u, // a licence's own notice
   /^(?:git|npm|node|docker|llama-server) \S.*$|^--\w/, // a command to copy, or its options
   /^[A-Z]*(?:-?X{4,})+$/, // the shape of a code to type

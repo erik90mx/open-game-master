@@ -39,6 +39,8 @@ const eslintConfig = defineConfig([
     // pdf.js's worker and data, copied from pdfjs-dist by
     // scripts/copy-dice-assets.mjs: vendored and minified, not our source.
     "public/pdfjs/**",
+    // The second game has its own server, toolchain and lint configuration.
+    "dh/**",
   ]),
   {
     files: ["src/**/*.tsx"],

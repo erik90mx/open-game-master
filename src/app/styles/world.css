@@ -198,6 +198,46 @@ html[data-effects="low"] body:has(.page-skeleton) .d20-mark { animation: none; }
 }
 .ts-deletion { margin-bottom: 1rem; }
 
+/* The game switch under the header: two equal halves, the current game filled
+   gold so the other one is one tap away. Full width on phones and 20rem once
+   the header has room. */
+.ts-games {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  width: 100%;
+  min-height: 44px;
+  margin: 0 0 1rem;
+  border: 1px solid var(--ts-bracket);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--ts-panel-bottom) 80%, transparent);
+  overflow: hidden;
+}
+.ts-games > * {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 1rem;
+  color: var(--ts-gold);
+  font-family: var(--font-display);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: background-color var(--dur-quick) var(--ease-snap), color var(--dur-quick) var(--ease-snap);
+}
+.ts-games > * + * { border-left: 1px solid var(--ts-bracket); }
+.ts-games > a:hover { background: color-mix(in srgb, var(--ts-gold) 14%, transparent); color: var(--ts-gold-pale); }
+.ts-games > [aria-current="page"] {
+  background: var(--ts-gold);
+  color: var(--theme-night-amber-950, #2b2008);
+}
+.ts-games > :focus-visible { outline: 2px solid var(--ts-gold-pale); outline-offset: -3px; position: relative; z-index: 1; }
+@media (min-width: 640px) {
+  .ts-games { width: 20rem; }
+}
+
 /* ------------------------------------------------------------------------
    The stage: title block and menu left, recap and save slots right
    ------------------------------------------------------------------------ */

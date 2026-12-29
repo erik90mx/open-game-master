@@ -53,6 +53,9 @@
 @import "./styles/themes/mecha.css";
 @import "./styles/themes/meltdown.css";
 @import "./styles/custom-themes.css";
+/* The second game under dh/ has its own server, toolchain and styles: Tailwind
+   must not scan its classes into this app's CSS. */
+@source not "../../dh";
 
 /*
   Arcane night theme. The neutral ramp (stone-*) is redefined as deep

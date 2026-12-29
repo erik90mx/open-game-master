@@ -5,6 +5,7 @@ import { openAiImagesConfigured, openAiImagesNeedModel } from "@/lib/openai-imag
 import { sttInputs } from "@/lib/stt";
 import { pickSttBackend, sttWantsWav, whisperSwitchedOff, type SttBackend } from "@/lib/stt-logic";
 import { configuredDefaultStorySettings } from "@/lib/runtime-defaults";
+import { dhOrigin } from "@/lib/dh-logic";
 import { endpointKind } from "@/lib/dm/sampling-logic";
 import { serverEnv } from "@/lib/server-env";
 import { voiceConfig, type VoiceMode } from "@/lib/voice/config";
@@ -54,6 +55,8 @@ export type Capabilities = {
   // The server's language (global config serverLanguage): new campaigns
   // start in it. Absent on a host older than the language picker.
   language?: TableLanguage;
+  // Whether this server also fronts the second game under /dh (ODM_DH_URL).
+  dh: boolean;
 };
 
 // The apps' own screens can be newer than the host they are opened on. A
@@ -1303,6 +1306,7 @@ export async function capabilitiesSnapshot(): Promise<Capabilities> {
 
   return {
     language: cfg.serverLanguage,
+    dh: dhOrigin(process.env.ODM_DH_URL) !== null,
     story: {
       configured: storyReady,
       reachable: storyReachable,

@@ -91,6 +91,31 @@ export function unreadCount(userId: string): number {
   return row.n;
 }
 
+// Whether a user still has an unread notice of this kind for a campaign, so
+// the bridge does not stack duplicates.
+export function hasUnreadNotification(userId: string, campaignId: string, kind: string): boolean {
+  return Boolean(
+    getDatabase()
+      .prepare(
+        `SELECT 1 FROM notifications
+         WHERE user_id = ? AND campaign_id = ? AND kind = ? AND read_at IS NULL`,
+      )
+      .get(userId, campaignId, kind),
+  );
+}
+
+// Marks every unread notice of one campaign read and returns how many
+// changed, so the bridge only pings the bell when there was something to mark.
+export function setCampaignNotificationsRead(userId: string, campaignId: string): number {
+  const result = getDatabase()
+    .prepare(
+      `UPDATE notifications SET read_at = ?
+       WHERE user_id = ? AND campaign_id = ? AND read_at IS NULL`,
+    )
+    .run(nowIso(), userId, campaignId);
+  return Number(result.changes);
+}
+
 // One id marks one; no id marks the whole inbox read.
 export function markNotificationsRead(userId: string, id?: string): void {
   if (id) {

@@ -1,5 +1,7 @@
 {
   "messages": {
+    "Game": "Jeu",
+    "A second game for your table, played by the Daggerheart™ rules. Same account, same AI and voice.": "Un second jeu pour votre table, joué avec les règles de Daggerheart™. Même compte, même IA et même voix.",
     "{feet} ft dragging": "{feet} m en traînant",
     "out of reach": "hors de portée",
     "{feet} ft jump": "saut de {feet} m",

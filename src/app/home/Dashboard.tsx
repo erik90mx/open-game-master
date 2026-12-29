@@ -20,6 +20,7 @@ import { AppBrand } from "@/components/AppBrand";
 import { CommunityIcons } from "@/components/CommunityLinks";
 import { DeletionBanner } from "@/components/DeletionBanner";
 import { D20Mark } from "@/components/D20Mark";
+import { GameSwitch } from "@/components/GameSwitch";
 import { NotificationBell } from "@/components/NotificationBell";
 import { HowToPlayDialog } from "@/components/HowToPlayDialog";
 import { Tooltip } from "@/components/ui/Tooltip";
@@ -253,6 +254,7 @@ export function Dashboard({ user, onLogout }: { user: SessionUser; onLogout: () 
               <AccountMenu user={user} onLogout={onLogout} />
             </div>
           </header>
+          <GameSwitch />
           {user.deletionDueAt ? <DeletionBanner dueAt={user.deletionDueAt} className="ts-deletion" /> : null}
           {user.isAdmin ? <SetupNudge className="ts-deletion" /> : null}
 

@@ -233,6 +233,13 @@ export function countAdmins(): number {
   return row.n;
 }
 
+export function listAdminIds(): string[] {
+  const rows = getDatabase()
+    .prepare(`SELECT id FROM users WHERE is_admin = 1`)
+    .all() as Array<{ id: string }>;
+  return rows.map((row) => row.id);
+}
+
 export type AdminUserSummary = User & {
   hasDiscord: boolean;
   hasPassword: boolean;

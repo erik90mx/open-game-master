@@ -22,6 +22,8 @@ trailer
 workers
 .claude
 tsconfig.tsbuildinfo
+# The second game is a server of its own, never part of this image.
+dh
 
 # Never bake secrets into an image layer. The DB key comes in as an env var.
 .env

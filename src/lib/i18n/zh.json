@@ -1,5 +1,7 @@
 {
   "messages": {
+    "Game": "游戏",
+    "A second game for your table, played by the Daggerheart™ rules. Same account, same AI and voice.": "为你桌面准备的第二个游戏，按 Daggerheart™ 规则进行。同一账号，同一 AI 与语音。",
     "{feet} ft dragging": "拖动 {feet} 尺",
     "out of reach": "超出范围",
     "{feet} ft jump": "跳跃 {feet} 尺",

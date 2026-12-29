@@ -1,6 +1,7 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { allowedAppOrigin, appCorsHeaders, extraAppOrigins, isPreflight } from "@/lib/app-cors";
 import { describeLimit, judgeBody } from "@/lib/body-limits";
+import { dhOrigin, dhTargetUrl, isDhPath } from "@/lib/dh-logic";
 import { maintenanceState } from "@/lib/maintenance";
 import { ISOLATION_HEADERS, pagesIsolated } from "@/lib/page-isolation";
 import {
@@ -56,8 +57,37 @@ function isolated(response: NextResponse): NextResponse {
   return response;
 }
 
+function bodyRefused(status: 411 | 413, limit: number, appOrigin: string | null): NextResponse {
+  const refused = NextResponse.json(
+    {
+      error:
+        status === 413
+          ? `That is too large to send here (the limit is ${describeLimit(limit)}).`
+          : "Send the size of the request with it (Content-Length).",
+    },
+    { status, headers: { Connection: "close" } },
+  );
+  if (appOrigin) {
+    for (const [name, value] of appCorsHeaders(appOrigin)) refused.headers.set(name, value);
+  }
+  return refused;
+}
+
 export function proxy(request: NextRequest) {
   const { pathname, search } = request.nextUrl;
+  // The second game (dh/README.md) has its own server and its own doors: past
+  // the body limit, its requests are handed over whole.
+  const dhServer = isDhPath(pathname) ? dhOrigin(process.env.ODM_DH_URL) : null;
+  if (dhServer) {
+    const body = judgeBody(
+      request.method,
+      pathname,
+      request.headers.get("content-length"),
+      request.headers.get("transfer-encoding"),
+    );
+    if (!body.ok) return bodyRefused(body.status, body.limit, null);
+    return NextResponse.rewrite(dhTargetUrl(dhServer, pathname, search));
+  }
   if (!isDataPath(pathname)) return isolated(NextResponse.next());
   const appOrigin = allowedAppOrigin(request.headers.get("origin"), extra);
 
@@ -89,21 +119,7 @@ export function proxy(request: NextRequest) {
     request.headers.get("content-length"),
     request.headers.get("transfer-encoding"),
   );
-  if (!body.ok) {
-    const refused = NextResponse.json(
-      {
-        error:
-          body.status === 413
-            ? `That is too large to send here (the limit is ${describeLimit(body.limit)}).`
-            : "Send the size of the request with it (Content-Length).",
-      },
-      { status: body.status, headers: { Connection: "close" } },
-    );
-    if (appOrigin) {
-      for (const [name, value] of appCorsHeaders(appOrigin)) refused.headers.set(name, value);
-    }
-    return refused;
-  }
+  if (!body.ok) return bodyRefused(body.status, body.limit, appOrigin);
 
   let response: NextResponse;
   const target = portalFromCookies((name) => request.cookies.get(name)?.value, portalSecret);

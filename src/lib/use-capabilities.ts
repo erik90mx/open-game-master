@@ -18,6 +18,9 @@ export type ClientCapabilities = {
   // The server's own language (global config serverLanguage), from hosts
   // newer than 0.36.0.
   language?: string;
+  // Whether the host also serves the second game under /dh, from servers
+  // newer than 0.51.0.
+  dh?: boolean;
   story: { configured: boolean; reachable: boolean; model?: string };
   utility: { configured: boolean };
   // needsModel (images and tts) arrives from servers newer than 0.26.4.

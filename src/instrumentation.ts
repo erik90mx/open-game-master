@@ -75,6 +75,22 @@ export async function register() {
         console.error("[settings] could not move the campaigns to the server's new backend", error);
       }
 
+      // The second game on the same machine shares this server's settings and
+      // leaves notices and usage through a Unix socket (src/lib/dh-bridge.ts).
+      // A failure must not stop the server.
+      try {
+        const { dhOrigin } = await import("@/lib/dh-logic");
+        if (dhOrigin(process.env.ODM_DH_URL)) {
+          const { startDhBridge } = await import("@/lib/dh-bridge");
+          const path = await import("node:path");
+          startDhBridge(
+            process.env.ODM_DH_SOCKET || path.join(/*turbopackIgnore: true*/ process.cwd(), "data", "dh.sock"),
+          );
+        }
+      } catch (error) {
+        console.error("[dh] could not start the bridge for the second game", error);
+      }
+
       // What the last process held in memory and a restart took from the
       // DM, put right from the database before the first request
       // (src/lib/dm/restart-recovery.ts). A failure must not stop the server.

@@ -16,6 +16,7 @@
 // over 8 MB inside an upload budget sized for PDFs, say).
 //
 // Pure, no "@/" imports: the proxy and next.config.ts both read it.
+import { isDhPath } from "./dh-logic.ts";
 
 const KIB = 1024;
 const MIB = 1024 * KIB;
@@ -96,14 +97,16 @@ const BODY_METHODS = new Set(["POST", "PUT", "PATCH", "DELETE"]);
 export type BodyVerdict = { ok: true } | { ok: false; status: 411 | 413; limit: number };
 
 // Whether a request's declared body fits its route. Only methods that carry
-// a body are judged; a DELETE with no body declares nothing and passes.
+// a body are judged; a DELETE with no body declares nothing and passes. The
+// second game's routes (src/lib/dh-logic.ts) are not in the table above and
+// take the default limit.
 export function judgeBody(
   method: string,
   pathname: string,
   contentLength: string | null,
   transferEncoding: string | null,
 ): BodyVerdict {
-  if (!BODY_METHODS.has(method.toUpperCase()) || !pathname.startsWith("/api/")) {
+  if (!BODY_METHODS.has(method.toUpperCase()) || !(pathname.startsWith("/api/") || isDhPath(pathname))) {
     return { ok: true };
   }
   const limit = bodyLimitFor(pathname);

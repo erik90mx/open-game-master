@@ -42,7 +42,8 @@
   // copyleft, so never shipped; the dev copies only let scripts/test-session-upload-audio.mjs run offline.
   "ignoreDependencies": ["@jsquash/.+", "axe-core", "@moq/libav", "@wasm-audio-decoders/.+", "mpg123-decoder"],
   // pdf.js's worker and data, copied from pdfjs-dist at install (scripts/copy-dice-assets.mjs): vendored, not ours.
-  "ignore": ["public/pdfjs/**"],
+  // The second game under dh/ has its own package, dependencies and entry points.
+  "ignore": ["public/pdfjs/**", "dh/**"],
   // An export its own file uses is live code with a needless `export`, not dead code.
   "ignoreExportsUsedInFile": true,
   // Two names for one function on purpose: scripts/import-open5e.mjs normalizes conditions with the feats' shape.

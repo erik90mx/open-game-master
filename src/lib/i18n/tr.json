@@ -1,5 +1,7 @@
 {
   "messages": {
+    "Game": "Oyun",
+    "A second game for your table, played by the Daggerheart™ rules. Same account, same AI and voice.": "Masan için Daggerheart™ kurallarıyla oynanan ikinci bir oyun. Aynı hesap, aynı yapay zekâ ve aynı ses.",
     "{feet} ft dragging": "sürüklerken {feet} fit",
     "out of reach": "erişim dışında",
     "{feet} ft jump": "{feet} fit sıçrama",
