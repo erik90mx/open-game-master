@@ -1,0 +1,55 @@
+.ajuste {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacio-3);
+}
+
+.ajuste__vacio,
+.ajuste__quien,
+.ajuste__nota {
+  margin: 0;
+  color: var(--niebla);
+  font-size: var(--tam-15);
+}
+
+.ajuste__fila {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--espacio-3);
+  padding: var(--espacio-2) 0;
+  border-bottom: 1px solid var(--linea);
+}
+
+.ajuste__fila:last-of-type {
+  border-bottom: 0;
+}
+
+.ajuste__datos {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--espacio-2);
+  min-width: 0;
+}
+
+.ajuste__etiqueta {
+  min-width: 68px;
+  font-family: var(--fuente-titulo);
+  font-size: var(--tam-17);
+  font-weight: 600;
+}
+
+.ajuste__valor {
+  color: var(--niebla);
+  font-size: var(--tam-13);
+  font-variant-numeric: lining-nums;
+  white-space: nowrap;
+}
+
+.ajuste__botones {
+  display: flex;
+  flex: 0 0 auto;
+  gap: var(--espacio-2);
+}

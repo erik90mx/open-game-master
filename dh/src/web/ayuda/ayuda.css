@@ -1,0 +1,127 @@
+/* Cómo jugar, Ayuda y Acerca de: las secciones del motor con las etiquetas
+   completas y el texto que sabe a bosque. */
+.ayuda-secciones {
+  overflow-wrap: anywhere;
+}
+
+.ayuda-secciones p {
+  margin: 0;
+  color: var(--niebla);
+  font-size: var(--tam-15);
+  line-height: 1.5;
+}
+
+.ayuda-secciones p + p {
+  margin-top: var(--espacio-2);
+}
+
+.ayuda-secciones__modo + .ayuda-secciones__modo,
+.ayuda-secciones p + .ayuda-secciones__modo {
+  margin-top: var(--espacio-3);
+}
+
+/* El término va suelto, sin caja: con ella parecía un botón. */
+.ayuda-secciones__modo > div {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+  gap: var(--espacio-1);
+  min-width: 0;
+}
+
+.ayuda-secciones__modo > div > span:first-child {
+  width: auto;
+  max-width: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none !important;
+  color: var(--flor) !important;
+  font-family: var(--fuente-titulo);
+  font-size: var(--tam-17);
+  font-weight: 600;
+  line-height: 1.25;
+  text-align: left;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.ayuda-secciones__modo > div > span:last-child {
+  min-width: 0;
+  color: var(--niebla);
+  font-size: var(--tam-15);
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+@media (min-width: 640px) {
+  .ayuda-secciones__modo > div {
+    grid-template-columns: minmax(8rem, max-content) minmax(0, 1fr);
+    align-items: baseline;
+    gap: var(--espacio-3);
+  }
+}
+
+.acerca {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacio-3);
+  color: var(--niebla);
+  font-size: var(--tam-15);
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.acerca p {
+  margin: 0;
+}
+
+.acerca__versiones {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacio-2);
+  margin: 0;
+}
+
+.acerca__versiones > div {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--espacio-2);
+  padding: var(--espacio-2) var(--espacio-3);
+  border: 1px solid var(--linea);
+  border-radius: var(--bisel-ficha);
+  corner-shape: bevel;
+  background: var(--panel);
+  box-shadow: var(--talla);
+}
+
+.acerca__versiones dt {
+  color: var(--hueso);
+  font-family: var(--fuente-titulo);
+  font-size: var(--tam-17);
+  font-weight: 600;
+}
+
+.acerca__versiones dd {
+  margin: 0;
+  min-width: 0;
+  color: var(--hueso);
+  overflow-wrap: anywhere;
+}
+
+.acerca__enlace a {
+  color: var(--hueso);
+  overflow-wrap: anywhere;
+}
+
+.ayuda-secciones .section-head {
+  flex-wrap: wrap;
+}
+
+.ayuda-secciones .section-head-title {
+  min-width: 0;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}

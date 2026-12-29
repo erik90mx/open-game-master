@@ -1,0 +1,41 @@
+.encabezado {
+  /* Sin contexto propio: la franja del bosque queda detrás de toda la página. */
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacio-2);
+  padding: var(--espacio-4) 0;
+}
+
+.encabezado__fila {
+  display: flex;
+  align-items: center;
+  gap: var(--espacio-3);
+}
+
+.encabezado__titulo {
+  flex: 1 1 auto;
+  min-width: 0;
+  margin: 0;
+  font-family: var(--fuente-gotica);
+  font-size: clamp(2.125rem, 9vw, 2.875rem);
+  font-weight: 600;
+  line-height: 0.95;
+  color: var(--flor);
+  text-shadow: var(--sombra-letra);
+  overflow-wrap: anywhere;
+}
+
+.encabezado__acciones {
+  display: flex;
+  align-items: center;
+  gap: var(--espacio-2);
+  flex: 0 0 auto;
+}
+
+.encabezado__subtitulo {
+  color: var(--hueso);
+  font-size: var(--tam-15);
+  max-width: var(--renglon);
+  text-shadow: 0 1px 3px rgb(0 0 0 / 0.8);
+}

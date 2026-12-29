@@ -1,0 +1,306 @@
+/* Variables del sistema de diseño. Solo aquí viven los valores crudos. */
+
+@font-face {
+  font-family: 'Grenze';
+  src: url('/fonts/grenze.woff2') format('woff2');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Grenze Gotisch';
+  src: url('/fonts/grenze-gotisch.woff2') format('woff2');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Ysabeau Office';
+  src: url('/fonts/ysabeau-office.woff2') format('woff2');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Ysabeau Office';
+  src: url('/fonts/ysabeau-office-italic.woff2') format('woff2');
+  font-weight: 100 900;
+  font-style: italic;
+  font-display: swap;
+}
+
+/* Letras de otros idiomas: el navegador solo las baja si la página las usa. */
+@font-face {
+  font-family: 'Grenze';
+  src: url('/fonts/grenze-ext.woff2') format('woff2');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: 'Grenze Gotisch';
+  src: url('/fonts/grenze-gotisch-ext.woff2') format('woff2');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: 'Ysabeau Office';
+  src: url('/fonts/ysabeau-office-ext.woff2') format('woff2');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: 'Ysabeau Office';
+  src: url('/fonts/ysabeau-office-italic-ext.woff2') format('woff2');
+  font-weight: 100 900;
+  font-style: italic;
+  font-display: swap;
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: 'Ysabeau Office';
+  src: url('/fonts/ysabeau-office-cirilico.woff2') format('woff2');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+
+@font-face {
+  font-family: 'Ysabeau Office';
+  src: url('/fonts/ysabeau-office-italic-cirilico.woff2') format('woff2');
+  font-weight: 100 900;
+  font-style: italic;
+  font-display: swap;
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+
+:root {
+  color-scheme: dark;
+
+  /* Color base */
+  --noche: #0c1718;
+  --bosque: #13262a;
+  --musgo: #1d383d;
+  --linea: #2a4b50;
+  --linea-fuerte: #5a8087;
+  --hueso: #eef3ea;
+  --niebla: #a9c0bf;
+  --esperanza: #f2c14e;
+  --esperanza-hondo: #4a3812;
+  --tinta: #241a05;
+  --miedo: #b88cff;
+  --miedo-hondo: #35215c;
+  --sangre: #ff7f6e;
+  --sangre-hondo: #5a211b;
+  --estres: #de77f5;
+  --acero: #c3d0d2;
+  --brote: #7fd1a0;
+  --brote-hondo: #1d4030;
+  --transparente: transparent;
+  --velo: rgb(0 0 0 / 0.55);
+  --sombra-hoja: 0 -12px 40px rgb(0 0 0 / 0.45);
+  --sombra-nudo: 0 0 0 3px var(--noche);
+
+  /* Madera, hiedra y papel */
+  --corteza-honda: #1e140c;
+  --corteza: #4b3220;
+  --corteza-clara: #9a6d42;
+  --hiedra: #8fa653;
+  --marfil: #f3ecd8;
+  --flor: var(--marfil);
+  --papel: #e6e8d3;
+  --papel-hondo: #d3d8bb;
+  --tinta-papel: #22301f;
+  --tinta-suave: #4a5842;
+  --linea-papel: #7f8a63;
+  --pino: #1d4a35;
+  --petroleo: #1c6470;
+  --otono: #983b17;
+
+  /* Arte del tema Woodland de Open Game Master (MIT) */
+  --arte-roble: url('../../../../public/assets/themes/woodland/oak-grain-v1.webp');
+  --arte-marco: url('../../../../public/assets/themes/woodland/ivy-oak-frame-v2.webp');
+  --arte-flor: url('../../../../public/assets/themes/woodland/autumn-moonflower-corner-v2.webp');
+  --arte-bosque: url('../../../../public/assets/themes/woodland/elderwood-canopy-v1.webp');
+  --arte-papel: url('../../../../public/assets/ui/parchment-body.webp');
+  --marco-corte: 11.22%;
+
+  /* Materiales: el valor completo de `background`, con su velo */
+  --tablon: linear-gradient(rgb(44 32 20 / 0.62), rgb(24 20 14 / 0.8)), var(--arte-roble) center / 420px;
+  --tablon-vivo: linear-gradient(rgb(70 50 28 / 0.45), rgb(38 28 17 / 0.66)), var(--arte-roble) center / 420px;
+  --tablon-elegido: linear-gradient(rgb(94 66 20 / 0.66), rgb(52 37 14 / 0.8)), var(--arte-roble) center / 420px;
+  --panel: linear-gradient(rgb(19 38 42 / 0.93), rgb(14 28 30 / 0.96)), var(--arte-roble) center / 520px;
+  --hueco: rgb(8 17 18 / 0.85);
+  --suelo:
+    radial-gradient(ellipse 60% 46% at 50% 0%, rgb(242 193 78 / 0.13), transparent 70%),
+    linear-gradient(rgb(12 23 24 / 0.9), rgb(12 23 24 / 0.96)), var(--arte-roble) center / 620px;
+  --oro: linear-gradient(#ffdf8f, #f2c14e 45%, #cf9528);
+  --oro-vivo: linear-gradient(#ffe9b0, #ffd873 45%, #dda53a);
+  --lomo: linear-gradient(90deg, #c2c9a6, #7d8660 42%, #4b5238 50%, #7d8660 58%, #c2c9a6);
+  --cordel: repeating-linear-gradient(180deg, #6f8a3c 0 9px, #51692b 9px 11px, transparent 11px 21px);
+  --hoja-papel:
+    radial-gradient(130% 95% at 50% 42%, transparent 56%, rgb(75 82 40 / 0.3)),
+    linear-gradient(rgb(233 236 215 / 0.84), rgb(214 220 190 / 0.88)), var(--arte-papel) center / 360px;
+
+  /* Relieve: valores de `box-shadow` */
+  --canto: inset 0 1px 0 rgb(255 226 170 / 0.22), inset 0 -2px 0 rgb(0 0 0 / 0.4), 0 2px 6px rgb(0 0 0 / 0.35);
+  --canto-hundido: inset 0 2px 5px rgb(0 0 0 / 0.55);
+  --canto-hondo: inset 0 2px 6px rgb(0 0 0 / 0.5);
+  --canto-elegido: inset 0 0 0 1px var(--esperanza), 0 2px 6px rgb(0 0 0 / 0.35);
+  --canto-oro: inset 0 1px 0 #fff3cf, inset 0 -2px 0 rgb(90 58 10 / 0.45), 0 3px 10px rgb(0 0 0 / 0.4);
+  --talla: inset 0 0 0 3px rgb(8 17 18 / 0.7), inset 0 0 0 4px rgb(154 109 66 / 0.35), 0 6px 18px rgb(0 0 0 / 0.28);
+  --sombra-letra: 0 2px 0 rgb(0 0 0 / 0.5), 0 6px 26px rgb(0 0 0 / 0.7);
+
+  /* Dominios */
+  --dominio-arcana: #5b3fa0;
+  --dominio-blade: #8f2f2a;
+  --dominio-bone: #5d6766;
+  --dominio-codex: #24588f;
+  --dominio-dread: #5a1f3d;
+  --dominio-grace: #a03a72;
+  --dominio-midnight: #2c2f4a;
+  --dominio-sage: #2f6f4a;
+  --dominio-splendor: #8a6512;
+  --dominio-valor: #a3501f;
+
+  /* Tres tonos del dodecaedro */
+  --dado-esperanza-1: #ffe3a1;
+  --dado-esperanza-2: #f2c14e;
+  --dado-esperanza-3: #b47f1f;
+  --dado-esperanza-4: #6f4a12;
+  --dado-miedo-1: #dcc7ff;
+  --dado-miedo-2: #b88cff;
+  --dado-miedo-3: #7650b3;
+  --dado-miedo-4: #4f3180;
+  --dado-neutro-1: #e7efef;
+  --dado-neutro-2: #c3d0d2;
+  --dado-neutro-3: #7f9598;
+  --dado-neutro-4: #536669;
+
+  /* Letra */
+  --fuente-gotica: 'Grenze Gotisch', 'Grenze', 'Ysabeau Office', Georgia, serif;
+  --fuente-titulo: 'Grenze', 'Ysabeau Office', Georgia, 'Times New Roman', serif;
+  --fuente-texto: 'Ysabeau Office', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --tam-13: 0.8125rem;
+  --tam-15: 0.9375rem;
+  --tam-16: 1rem;
+  --tam-17: 1.0625rem;
+  --tam-20: 1.25rem;
+  --tam-26: 1.625rem;
+  --tam-34: 2.125rem;
+  --tam-46: 2.875rem;
+  --tam-64: 4rem;
+  --tam-80: 5rem;
+  --tam-128: 8rem;
+  --tam-cronica: 1.0625rem;
+  --interlinea-cronica: 1.62;
+  --renglon: 68ch;
+
+  /* Espacio y tacto */
+  --espacio-1: 4px;
+  --espacio-2: 8px;
+  --espacio-3: 12px;
+  --espacio-4: 16px;
+  --espacio-6: 24px;
+  --espacio-8: 32px;
+  --espacio-12: 48px;
+  --orilla: 16px;
+  --toque: 44px;
+  --toque-sep: 8px;
+
+  /* Forma */
+  --bisel-panel: 16px 3px 16px 3px;
+  --bisel-panel-completo: 3px 16px 3px 16px;
+  --bisel-boton: 11px;
+  --bisel-ficha: 7px;
+  --bisel-hoja: 16px 3px 0 0;
+  --redondo: 999px;
+
+  /* Capas */
+  --capa-historia: 0;
+  --capa-franjas: 10;
+  --capa-hojas: 60;
+  --capa-dialogos: 70;
+  --capa-avisos: 80;
+
+  /* Movimiento */
+  --tiempo-toque: 120ms;
+  --tiempo-abrir: 240ms;
+  --tiempo-cerrar: 160ms;
+  --tiempo-dado: 900ms;
+  --curva-hoja: cubic-bezier(0.2, 0.8, 0.2, 1);
+
+  /* Foco */
+  --foco-ancho: 2px;
+  --foco-sep: 2px;
+}
+
+html[data-lettering='plain'] {
+  --fuente-gotica: var(--fuente-texto);
+  --fuente-titulo: var(--fuente-texto);
+  --font-display: var(--fuente-texto);
+  --font-source-serif: var(--fuente-texto);
+}
+
+@media (min-width: 700px) {
+  :root {
+    --orilla: 24px;
+  }
+}
+
+@media (min-width: 1100px) {
+  :root {
+    --tam-cronica: 1.125rem;
+  }
+}
+
+/* Mesa con pestañas */
+:root {
+  --mesa-rail: 92px;
+  --mesa-hoja: 300px;
+  --mesa-cronica-min: 400px;
+  --mesa-cronica-max: 720px;
+  --mesa-panel-min: 340px;
+  --mesa-panel-max: 620px;
+  --mesa-panel-vw: 32vw;
+  --mesa-barra: 52px;
+  --mesa-franja: 48px;
+  --cuenta-paso-ancho: 18px;
+  --cuenta-paso-alto: 8px;
+  --cuenta-paso-radio: 2px;
+  --mesa-respuesta: 44px;
+  --mesa-barra-inferior: 56px;
+  --mapa-alto-min: 320px;
+  --mapa-alto-vh: 52dvh;
+  --mapa-alto-max: 640px;
+}
+
+/* Marco de hiedra: medidas para ThemeOrnaments del motor */
+:root {
+  --theme-art-frame: var(--arte-marco);
+  --theme-art-corner: var(--arte-flor);
+  --theme-frame-slice: var(--marco-corte);
+  --theme-corner-flip: -1;
+  --theme-lobby-ornament-inset: -30px;
+  --theme-lobby-frame-width: 26px;
+  --theme-lobby-corner-size: 168px;
+  --theme-lobby-ornament-inset-small: -14px;
+  --theme-lobby-frame-width-small: 16px;
+  --theme-lobby-corner-size-small: 96px;
+  --theme-table-ornament-inset: 0px;
+  --theme-table-frame-width: 22px;
+  --theme-table-corner-size: 128px;
+}

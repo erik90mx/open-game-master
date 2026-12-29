@@ -1,0 +1,106 @@
+.casillas {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--espacio-1);
+  flex-wrap: wrap;
+}
+
+.casillas__marca {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 24px;
+}
+
+.casillas--compacta .casillas__marca {
+  width: 14px;
+  height: 18px;
+}
+
+.casillas__marca svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.casillas__figura {
+  fill: rgb(0 0 0 / 0.35);
+  stroke-width: 1.6;
+  stroke-linejoin: round;
+}
+
+.casillas__canto {
+  fill: rgb(0 0 0 / 0.5);
+  stroke: none;
+}
+
+.casillas__brillo {
+  fill: rgb(255 255 255 / 0.45);
+  stroke: none;
+  pointer-events: none;
+}
+
+.casillas--pv .casillas__figura {
+  stroke: var(--sangre);
+}
+
+.casillas--pv .casillas__figura--llena {
+  fill: var(--sangre);
+}
+
+.casillas--estres .casillas__figura {
+  stroke: var(--estres);
+}
+
+.casillas--estres .casillas__figura--llena {
+  fill: var(--estres);
+}
+
+.casillas--esperanza .casillas__figura {
+  stroke: var(--esperanza);
+}
+
+.casillas--esperanza .casillas__figura--llena {
+  fill: var(--esperanza);
+}
+
+.casillas--armadura .casillas__figura {
+  stroke: var(--acero);
+}
+
+.casillas--armadura .casillas__figura--llena {
+  fill: var(--acero);
+}
+
+.casillas--numero {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+  padding: 0 var(--espacio-2);
+  border: 1px solid var(--linea);
+  border-radius: var(--bisel-ficha);
+  corner-shape: bevel;
+  background: var(--hueco);
+  box-shadow: var(--canto-hondo);
+  font-family: var(--fuente-titulo);
+  font-weight: 700;
+  font-variant-numeric: lining-nums;
+  font-size: var(--tam-15);
+}
+
+.casillas--numero.casillas--pv {
+  color: var(--sangre);
+}
+
+.casillas--numero.casillas--estres {
+  color: var(--estres);
+}
+
+.casillas--numero.casillas--esperanza {
+  color: var(--esperanza);
+}
+
+.casillas--numero.casillas--armadura {
+  color: var(--acero);
+}

@@ -1,0 +1,43 @@
+.vacio {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--espacio-3);
+  padding: var(--espacio-6);
+  border: 1px dashed var(--linea-fuerte);
+  border-radius: var(--bisel-panel);
+  corner-shape: bevel;
+  background: var(--panel);
+  box-shadow: var(--talla);
+  color: var(--hueso);
+}
+
+.vacio__icono {
+  display: inline-flex;
+  color: var(--niebla);
+}
+
+.vacio__icono svg {
+  width: 32px;
+  height: 32px;
+}
+
+.vacio__titulo {
+  margin: 0;
+  font-size: var(--tam-20);
+}
+
+.vacio__texto {
+  color: var(--niebla);
+  max-width: var(--renglon);
+}
+
+.vacio__accion {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--espacio-2);
+}
+
+.app--con-cabecera .app__principal > .app__pagina > .vacio {
+  min-height: calc(100dvh - 52px - var(--espacio-4) * 2);
+}

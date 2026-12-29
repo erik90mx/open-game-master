@@ -1,0 +1,112 @@
+.carta {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 360px;
+  border: 1px solid var(--linea-papel);
+  border-radius: var(--bisel-panel);
+  corner-shape: bevel;
+  box-shadow: 0 10px 24px rgb(0 0 0 / 0.45);
+  color: var(--tinta-papel);
+  overflow: hidden;
+}
+
+.carta__banda {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--espacio-2);
+  padding: var(--espacio-2) var(--espacio-3);
+  background: linear-gradient(rgb(255 255 255 / 0.12), rgb(0 0 0 / 0.18)), var(--dominio-color, var(--dominio-valor));
+  box-shadow: inset 0 -1px 0 rgb(0 0 0 / 0.35);
+  color: var(--marfil);
+  font-size: var(--tam-13);
+  line-height: 1.3;
+}
+
+.carta__dominio {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--espacio-1);
+  color: var(--marfil);
+  font-family: var(--fuente-titulo);
+  font-size: var(--tam-15);
+  font-weight: 600;
+}
+
+.carta__dominio svg {
+  width: 20px;
+  height: 20px;
+  color: var(--marfil);
+}
+
+.carta__datos {
+  color: var(--marfil);
+}
+
+.carta__cuerpo {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacio-2);
+  padding: var(--espacio-4);
+  overflow: hidden;
+}
+
+.carta__cuerpo > :not(.carta__marca) {
+  position: relative;
+  z-index: 1;
+}
+
+.carta__marca {
+  position: absolute;
+  right: calc(var(--espacio-2) * -1);
+  bottom: calc(var(--espacio-4) * -1);
+  z-index: 0;
+  width: 8rem;
+  height: 8rem;
+  color: var(--dominio-color, var(--dominio-valor));
+  opacity: 0.08;
+  pointer-events: none;
+}
+
+.carta__nombre {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--espacio-2);
+  --hueso: var(--flor);
+  margin: 0;
+  color: var(--flor);
+  font-family: var(--fuente-titulo);
+  font-size: var(--tam-20);
+  font-weight: 600;
+  line-height: 1.15;
+}
+
+.carta__nombre-en {
+  color: var(--niebla);
+  font-family: var(--fuente-texto);
+  font-size: var(--tam-13);
+  font-weight: 400;
+}
+
+.carta__tipo {
+  margin: 0;
+  color: var(--niebla);
+  font-size: var(--tam-13);
+}
+
+.carta__texto .texto {
+  font-size: var(--tam-15);
+  line-height: 1.5;
+}
+
+.carta__acciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--espacio-2);
+  margin-top: var(--espacio-2);
+}

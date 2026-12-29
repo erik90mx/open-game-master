@@ -1,0 +1,412 @@
+.cronica-caja {
+  position: relative;
+  display: flex;
+  flex: 1 1 60%;
+  min-height: 0;
+  min-width: 0;
+}
+
+.cronica {
+  flex: 1 1 auto;
+  min-height: 0;
+  min-width: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  padding: var(--espacio-3) var(--orilla) var(--espacio-6);
+  outline-offset: -2px;
+}
+
+.cronica__mensajes {
+  width: 100%;
+  max-width: var(--renglon);
+  margin: 0 auto;
+  container: session-log / inline-size;
+}
+
+.cronica__msg {
+  content-visibility: auto;
+  overflow-clip-margin: 2px;
+  contain-intrinsic-size: auto 72px;
+}
+
+.cronica__msg--vivo .cronica__contenido {
+  opacity: 0.96;
+}
+
+.cronica__contenido {
+  padding-bottom: var(--espacio-4);
+}
+
+.cronica__contenido .texto {
+  font-size: var(--tam-cronica);
+  line-height: var(--interlinea-cronica);
+  max-width: var(--renglon);
+}
+
+.cronica__contenido.motor {
+  overflow-wrap: anywhere;
+}
+
+.cronica__contenido .session-bubble {
+  font-size: var(--tam-17);
+  background: var(--tablon);
+  border-color: var(--linea);
+  color: var(--hueso);
+}
+
+.cronica__contenido .session-bubble-ooc {
+  color: var(--niebla);
+  background: var(--panel);
+}
+
+.cronica__contenido .session-speaker {
+  color: var(--esperanza);
+  font-size: var(--tam-15);
+  white-space: normal;
+  text-wrap: balance;
+}
+
+.cronica__contenido .session-dm .section-head-title {
+  color: var(--esperanza) !important;
+  white-space: nowrap;
+}
+
+.cronica__contenido .session-dm .section-head {
+  margin-bottom: var(--espacio-2);
+}
+
+.cronica__contenido .narration .eyebrow {
+  font-size: var(--tam-15) !important;
+  color: var(--esperanza);
+}
+
+.cronica__contenido .section-head:has(.cronica__voz-error) {
+  flex-wrap: wrap;
+}
+
+.cronica__contenido .section-head-aside:has(.cronica__voz-error) {
+  white-space: normal;
+}
+
+/* La columna central puede ser estrecha aun en escritorio. El menú reúne
+   todas las acciones cuando no caben los tres botones junto al nombre. */
+@container session-log (max-width: 30rem) {
+  .cronica__contenido .session-actions button:not(:last-child) {
+    display: none;
+  }
+}
+
+@container session-log (max-width: 19rem) {
+  .cronica__contenido .session-dm .section-head {
+    gap: var(--espacio-1);
+  }
+
+  .cronica__contenido .session-dm .section-head-title {
+    font-size: var(--tam-17);
+    white-space: normal;
+  }
+
+  .cronica__contenido .section-head-rule {
+    min-width: 0;
+  }
+}
+
+.cronica__contenido .narration [data-words] {
+  font-family: var(--fuente-texto);
+  font-size: var(--tam-cronica);
+  line-height: var(--interlinea-cronica);
+}
+
+.cronica__contenido .narration .speech-tag {
+  font-style: normal;
+  color: var(--niebla);
+}
+
+.cronica__voz {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  min-width: 44px;
+  height: 44px;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--bisel-boton);
+  background: transparent;
+  color: var(--niebla);
+  cursor: pointer;
+}
+
+.cronica__voz:hover,
+.cronica__voz:active {
+  background: var(--tablon-vivo);
+  color: var(--hueso);
+}
+
+.cronica__voz-error {
+  display: block;
+  margin-top: var(--espacio-1);
+  color: var(--niebla);
+  font-size: var(--tam-13);
+  line-height: 1.4;
+}
+
+.cronica__msg--event .cronica__contenido {
+  padding-top: var(--espacio-1);
+}
+
+.cronica__evento {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacio-1);
+}
+
+.cronica__evento-linea {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--espacio-2);
+  margin: 0;
+  color: var(--niebla);
+  font-size: var(--tam-13);
+  line-height: 1.45;
+}
+
+.cronica__evento-linea svg {
+  flex: 0 0 auto;
+  margin-top: 2px;
+  color: var(--niebla);
+}
+
+.cronica__msg--event[data-evento='hope'] .cronica__evento-linea svg {
+  color: var(--esperanza);
+}
+
+.cronica__msg--event[data-evento='fear'] .cronica__evento-linea svg {
+  color: var(--miedo);
+}
+
+.cronica__escena {
+  margin: 0;
+  border: 1px solid var(--linea);
+  border-radius: var(--bisel-panel);
+  corner-shape: bevel;
+  background: var(--panel);
+  box-shadow: var(--talla);
+  overflow: hidden;
+}
+
+.cronica__escena-arte {
+  width: 100%;
+  height: clamp(96px, 24vw, 150px);
+  object-fit: cover;
+  border-bottom: 1px solid var(--linea);
+}
+
+.cronica__escena-titulo {
+  margin: 0;
+  padding: var(--espacio-3) var(--espacio-4) var(--espacio-1);
+  color: var(--flor);
+  font-family: var(--fuente-gotica);
+  font-size: 1.625rem;
+  font-weight: 600;
+  line-height: 1;
+}
+
+.cronica__escena-lugar {
+  display: flex;
+  align-items: center;
+  gap: var(--espacio-1);
+  margin: 0;
+  padding: 0 var(--espacio-4) var(--espacio-3);
+  color: var(--niebla);
+  font-size: var(--tam-13);
+}
+
+.cronica__escena-lugar svg {
+  flex: 0 0 auto;
+}
+
+.cronica__capitulo {
+  margin: var(--espacio-2) 0 var(--espacio-1);
+  color: var(--flor);
+  font-family: var(--fuente-gotica);
+  font-size: 2.2rem;
+  font-weight: 600;
+  line-height: 1;
+}
+
+.cronica__pensando {
+  display: flex;
+  align-items: center;
+  gap: var(--espacio-2);
+  min-height: var(--toque);
+  color: var(--niebla);
+  font-size: var(--tam-15);
+}
+
+.cronica__ruedan {
+  margin: 0;
+  color: var(--niebla);
+  font-size: var(--tam-15);
+}
+
+.cronica__giro {
+  animation: cronica-girar var(--tiempo-dado) linear infinite;
+}
+
+.cronica__error {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacio-3);
+  margin: 0 0 var(--espacio-4);
+  padding: var(--espacio-3);
+  border: 1px solid var(--sangre);
+  border-radius: var(--bisel-panel);
+  corner-shape: bevel;
+  background: var(--panel);
+  box-shadow: var(--talla);
+}
+
+.cronica__error-cabeza {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--espacio-2);
+  color: var(--sangre);
+}
+
+.cronica__error-cabeza svg {
+  flex: 0 0 auto;
+  margin-top: 2px;
+}
+
+.cronica__error-cabeza p {
+  margin: 0;
+  color: var(--hueso);
+  font-size: var(--tam-15);
+  line-height: 1.45;
+}
+
+.cronica__error-acciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--espacio-2);
+}
+
+.cronica__anteriores {
+  display: flex;
+  justify-content: center;
+  padding: 0 0 var(--espacio-3);
+}
+
+.cronica__anteriores-btn {
+  min-height: var(--toque);
+  padding: var(--espacio-1) var(--espacio-3);
+  border: 1px solid var(--corteza-clara);
+  border-radius: var(--bisel-ficha);
+  corner-shape: bevel;
+  background: var(--tablon);
+  box-shadow: var(--canto);
+  color: var(--niebla);
+  font-size: var(--tam-13);
+  cursor: pointer;
+}
+
+.cronica__anteriores-btn:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.cronica__vacio {
+  margin: var(--espacio-6) 0;
+  color: var(--niebla);
+  font-size: var(--tam-15);
+  text-align: center;
+}
+
+.cronica__ultimo {
+  position: absolute;
+  bottom: var(--espacio-3);
+  left: 50%;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--espacio-2);
+  min-height: var(--toque);
+  padding: var(--espacio-1) var(--espacio-3);
+  transform: translateX(-50%);
+  border: 1px solid var(--corteza-clara);
+  border-radius: var(--bisel-boton);
+  corner-shape: bevel;
+  background: var(--tablon);
+  color: var(--hueso);
+  font-family: var(--fuente-titulo);
+  font-size: var(--tam-15);
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  box-shadow: var(--sombra-nudo);
+}
+
+.cronica__nuevo {
+  padding: 1px var(--espacio-2);
+  border-radius: var(--bisel-ficha);
+  corner-shape: bevel;
+  background: var(--oro);
+  box-shadow: var(--canto-oro);
+  color: var(--tinta);
+  font-family: var(--fuente-texto);
+  font-size: var(--tam-13);
+  font-weight: 700;
+}
+
+@keyframes cronica-girar {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cronica__giro {
+    animation: none;
+  }
+}
+
+.cronica__cuota {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacio-3);
+  margin: 0 0 var(--espacio-4);
+  padding: var(--espacio-3);
+  border: 1px solid var(--linea);
+  border-radius: var(--bisel-panel);
+  corner-shape: bevel;
+  background: var(--panel);
+  box-shadow: var(--talla);
+}
+
+.cronica__cuota-texto {
+  margin: 0;
+  color: var(--hueso);
+  font-size: var(--tam-15);
+  line-height: 1.45;
+}
+
+.cronica__escuchar {
+  display: flex;
+  justify-content: center;
+  margin-top: var(--espacio-3);
+}
+
+@media (max-width: 1099.98px) {
+  .cronica {
+    padding-top: calc(var(--espacio-3) + 22px);
+  }
+}
+
+@media (orientation: landscape) and (max-height: 540px) and (max-width: 1099.98px) {
+  .cronica {
+    padding-top: var(--espacio-3);
+  }
+}

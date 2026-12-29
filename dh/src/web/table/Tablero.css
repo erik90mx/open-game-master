@@ -1,0 +1,180 @@
+/* El tablero prestado de Open Game Master, vestido con nuestras variables. */
+
+.tablero {
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+}
+
+.tablero__marco {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  outline: none;
+  background: var(--noche);
+  touch-action: none;
+}
+
+.tablero__marco:focus-visible {
+  outline: var(--foco-ancho) solid var(--esperanza);
+  outline-offset: calc(-1 * var(--foco-ancho));
+}
+
+@media (pointer: coarse) {
+  .tablero__marco:focus,
+  .tablero__marco:focus-visible {
+    outline: 0;
+  }
+}
+
+.tablero__marco[data-panning],
+.tablero__marco[data-panning] * {
+  cursor: grabbing;
+}
+
+.tablero__capa {
+  width: 100%;
+  transform-origin: 0 0;
+  will-change: transform;
+}
+
+.tablero__cargando {
+  margin: 0;
+  padding: var(--espacio-6) var(--orilla);
+  color: var(--niebla);
+  font-size: var(--tam-15);
+  text-align: center;
+}
+
+.tablero__marco svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 0;
+  border-radius: 0;
+}
+
+/* Aros: el propio en Esperanza, los compañeros en hueso, los adversarios en sangre. */
+.tablero [data-tablero-ficha='yo'] .token-rim,
+.tablero [data-tablero-ficha='yo'] [data-health-ring] {
+  stroke: var(--esperanza);
+  stroke-opacity: 1;
+}
+
+.tablero [data-tablero-ficha='companero'] .token-rim,
+.tablero [data-tablero-ficha='companero'] [data-health-ring] {
+  stroke: var(--hueso);
+  stroke-opacity: 1;
+}
+
+.tablero [data-tablero-ficha='adversario'] .token-rim,
+.tablero [data-tablero-ficha='adversario'] [data-health-ring] {
+  stroke: var(--sangre);
+  stroke-opacity: 1;
+}
+
+/* Alcance a pie: velo de hueso al 14 %. */
+.tablero__marco svg rect[data-tile-x][rx='4'] {
+  fill: var(--hueso);
+  fill-opacity: 0.14;
+  stroke: var(--hueso);
+  stroke-opacity: 0.14;
+}
+
+/* Camino marcado: línea y letra en hueso. */
+.tablero__marco svg polyline {
+  stroke: var(--hueso);
+}
+
+.tablero__marco svg g:has(> polyline) rect {
+  fill: var(--noche);
+  opacity: 0.84;
+}
+
+.tablero__marco svg g:has(> polyline) text {
+  fill: var(--hueso);
+}
+
+/* Solo tres botones de 44 px: acercar, alejar y ver todo. */
+.tablero > .board-cam {
+  position: absolute;
+  top: var(--espacio-2);
+  right: var(--espacio-2);
+  bottom: auto;
+  z-index: var(--capa-franjas);
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacio-1);
+  pointer-events: auto;
+}
+
+.tablero > .board-cam > button:not(.board-keys-button) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--toque);
+  min-width: var(--toque);
+  height: var(--toque);
+  min-height: var(--toque);
+  padding: 0;
+  border: 1px solid var(--corteza-clara);
+  border-radius: var(--bisel-boton);
+  corner-shape: bevel;
+  background: var(--tablon);
+  box-shadow: var(--canto);
+  color: var(--hueso);
+  cursor: pointer;
+  transition:
+    background-color var(--tiempo-toque) ease,
+    border-color var(--tiempo-toque) ease;
+}
+
+.tablero > .board-cam > button:not(.board-keys-button):hover,
+.tablero > .board-cam > button:not(.board-keys-button):active {
+  background: var(--tablon-vivo);
+}
+
+.tablero > .board-cam > button:not(.board-keys-button):focus-visible {
+  outline: var(--foco-ancho) solid var(--esperanza);
+  outline-offset: var(--foco-sep);
+}
+
+.tablero > .board-cam > button:not(.board-keys-button) svg {
+  width: 20px;
+  height: 20px;
+}
+
+.tablero .board-keys-button,
+.tablero .board-keys-card {
+  display: none;
+}
+
+@media (min-width: 1100px) {
+  .tablero {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--espacio-2);
+  }
+
+  .tablero__marco {
+    flex: 0 0 auto;
+    width: 100%;
+    height: auto;
+    max-width: calc(min(62dvh, 640px) * var(--tablero-proporcion, 1));
+    max-height: min(62dvh, 640px);
+    aspect-ratio: var(--tablero-ancho, 16) / var(--tablero-alto, 12);
+  }
+
+  .tablero > .board-cam {
+    position: static;
+    flex-direction: row;
+    justify-content: flex-end;
+    gap: var(--espacio-2);
+    align-self: stretch;
+    padding-right: var(--espacio-2);
+  }
+}

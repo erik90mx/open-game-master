@@ -1,0 +1,50 @@
+.texto {
+  max-width: var(--renglon);
+  color: var(--hueso);
+  font-family: var(--fuente-texto);
+  font-size: var(--tam-17);
+  line-height: var(--interlinea-cronica);
+}
+
+.texto__parrafo {
+  margin: 0 0 var(--espacio-4);
+  max-width: var(--renglon);
+}
+
+.texto__parrafo:last-child {
+  margin-bottom: 0;
+}
+
+.texto__lista {
+  margin: 0 0 var(--espacio-4);
+  padding-left: var(--espacio-6);
+  list-style: disc;
+}
+
+.texto__lista:last-child {
+  margin-bottom: 0;
+}
+
+.texto__lista li {
+  margin-bottom: var(--espacio-1);
+}
+
+.texto__dialogo {
+  margin: 0 0 var(--espacio-4);
+  padding-left: var(--espacio-4);
+  border-left: 2px solid var(--linea);
+  max-width: var(--renglon);
+}
+
+.texto__dialogo:last-child {
+  margin-bottom: 0;
+}
+
+.texto strong {
+  font-weight: 700;
+  color: var(--hueso);
+}
+
+.texto em {
+  font-style: italic;
+}

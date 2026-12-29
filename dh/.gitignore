@@ -1,0 +1,12 @@
+node_modules/
+dist/
+datos/
+*.log
+.vite/
+src/web/motor/*.gen.*
+
+# The rules text, under its own licence: `npm run content` downloads it.
+content/*
+!content/arte.json
+!content/fuente.json
+!content/idiomas/

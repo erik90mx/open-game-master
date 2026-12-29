@@ -1,0 +1,109 @@
+.elegir {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacio-3);
+  min-width: 0;
+  max-width: 100%;
+  max-height: 42dvh;
+  padding: var(--espacio-3) var(--orilla);
+  border-top: 1px solid var(--linea);
+  background: var(--panel);
+  box-shadow: var(--talla);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.elegir__cabecera {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--espacio-2);
+}
+
+.elegir__titulo {
+  margin: 0;
+  font-size: var(--tam-20);
+}
+
+.elegir__crear {
+  text-decoration: none;
+}
+
+.elegir__nota {
+  margin: 0;
+  color: var(--niebla);
+  font-size: var(--tam-15);
+  line-height: 1.4;
+}
+
+.elegir__aviso {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--espacio-2);
+  padding: var(--espacio-3);
+  border: 1px solid var(--sangre);
+  border-radius: var(--bisel-ficha);
+  corner-shape: bevel;
+  background: var(--sangre-hondo);
+}
+
+.elegir__aviso p {
+  flex: 1 1 180px;
+  margin: 0;
+  font-size: var(--tam-15);
+}
+
+.elegir__lista {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacio-2);
+  list-style: none;
+}
+
+.elegir__fila {
+  display: flex;
+  align-items: center;
+  gap: var(--espacio-3);
+  min-width: 0;
+  padding: var(--espacio-2);
+  border: 1px solid var(--linea);
+  border-radius: var(--bisel-ficha);
+  corner-shape: bevel;
+  background: var(--hueco);
+  box-shadow: var(--canto-hondo);
+}
+
+.elegir__info {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.elegir__nombre {
+  margin: 0;
+  font-family: var(--fuente-titulo);
+  font-size: var(--tam-17);
+  font-weight: 600;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+
+.elegir__datos {
+  margin: 0;
+  color: var(--niebla);
+  font-size: var(--tam-13);
+  line-height: 1.35;
+}
+
+.mesa__hoja .elegir {
+  max-height: none;
+  padding: 0;
+  border-top: 0;
+  background: var(--transparente);
+  box-shadow: none;
+  overflow: visible;
+}

@@ -1,0 +1,60 @@
+/* Materiales que necesitan algo más que una variable. Ver design-system/MASTER.md. */
+
+/* Papel: fondo impreso y las mismas variables de color, en tinta. Las hojas del libro de reglas son del motor. */
+:is(.papel, .rb-leaf, .rb-turner-face, .kit-book, .kit-book-leaf) {
+  --hueso: var(--tinta-papel);
+  --niebla: var(--tinta-suave);
+  --flor: var(--pino);
+  --linea: color-mix(in srgb, var(--linea-papel) 55%, transparent);
+  --linea-fuerte: var(--linea-papel);
+  --bosque: var(--papel);
+  --musgo: var(--papel-hondo);
+  --hueco: color-mix(in srgb, var(--papel-hondo) 70%, transparent);
+  --canto-hondo: inset 0 1px 3px rgb(0 0 0 / 0.18);
+  --panel: var(--hueco);
+  --talla: none;
+  --esperanza: #7a5200;
+  --miedo: #5b34a8;
+  --sangre: #9c2f1f;
+  --estres: #70147d;
+  --acero: #4d5b5e;
+  --brote: #1a6239;
+  background: var(--hoja-papel);
+  color: var(--tinta-papel);
+}
+
+/* Rama: el larguero del marco de hiedra, como línea divisoria. */
+.rama {
+  height: 0;
+  border: 0;
+  border-top: 15px solid transparent;
+  border-image: var(--arte-marco) var(--marco-corte) 0 0 0 / 15px 0 0 0 round;
+  filter: drop-shadow(0 3px 3px rgb(0 0 0 / 0.5));
+  pointer-events: none;
+}
+
+/* Marco de hiedra (ThemeOrnaments): dos flores grandes en diagonal y dos menores. */
+.theme-ornaments {
+  display: block;
+}
+
+.theme-ornaments > :is(:nth-child(2), :nth-child(4)) {
+  scale: 0.62;
+}
+
+.theme-ornaments > :nth-child(2) {
+  transform-origin: center;
+  translate: 19% -19%;
+}
+
+.theme-ornaments > :nth-child(4) {
+  transform-origin: center;
+  translate: -19% 19%;
+}
+
+@media (forced-colors: active) {
+  .theme-ornaments,
+  .rama {
+    display: none;
+  }
+}

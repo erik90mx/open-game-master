@@ -1,0 +1,215 @@
+.nueva {
+  min-height: calc(100dvh - 52px);
+}
+
+.nueva__contenido {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacio-4);
+  width: min(960px, 100%);
+  margin: 0 auto;
+  padding: 0 var(--orilla) calc(104px + env(safe-area-inset-bottom));
+}
+
+.nueva__estado {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--espacio-3);
+  padding: var(--espacio-6);
+  border: 1px solid var(--sangre);
+  border-radius: var(--bisel-panel);
+  corner-shape: bevel;
+  background: var(--panel);
+  box-shadow: var(--talla);
+}
+
+.nueva__estado p {
+  margin: 0;
+  max-width: var(--renglon);
+}
+
+.nueva__formulario {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacio-6);
+}
+
+.nueva__bloque {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacio-3);
+}
+
+.nueva__pregunta {
+  font-size: var(--tam-26);
+}
+
+.nueva__marcos {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacio-3);
+  min-width: 0;
+}
+
+.nueva__legend {
+  margin-bottom: var(--espacio-3);
+  padding: 0;
+  color: var(--hueso);
+  font-family: var(--fuente-titulo);
+  font-size: var(--tam-20);
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.nueva__ayuda {
+  margin: 0;
+  color: var(--niebla);
+  font-size: var(--tam-13);
+  line-height: 1.4;
+}
+
+.nueva__rejilla {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--espacio-3);
+}
+
+.nueva__marco {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: var(--toque);
+  border: 1px solid var(--corteza-clara);
+  border-radius: var(--bisel-panel);
+  corner-shape: bevel;
+  background: var(--tablon);
+  box-shadow: var(--canto);
+  color: var(--hueso);
+  overflow: hidden;
+  cursor: pointer;
+  transition:
+    background-color var(--tiempo-toque) ease,
+    border-color var(--tiempo-toque) ease;
+}
+
+.nueva__marco:hover {
+  background: var(--tablon-vivo);
+}
+
+.nueva__marco--activa {
+  border-color: var(--esperanza);
+  background: var(--tablon-elegido);
+  box-shadow: var(--canto-elegido);
+}
+
+.nueva__marco:has(.nueva__marco-radio:focus-visible) {
+  outline: var(--foco-ancho) solid var(--esperanza);
+  outline-offset: var(--foco-sep);
+}
+
+.nueva__marco-arte {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  background: var(--musgo);
+  border-bottom: 1px solid var(--linea);
+  overflow: hidden;
+}
+
+.nueva__marco-arte img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.nueva__marco-cuerpo {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacio-1);
+  padding: var(--espacio-3);
+  min-width: 0;
+}
+
+.nueva__marco-cabecera {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--espacio-2);
+  min-width: 0;
+}
+
+.nueva__marco-radio {
+  margin-top: 2px;
+  flex: 0 0 auto;
+}
+
+.nueva__marco-nombre {
+  font-family: var(--fuente-titulo);
+  font-size: var(--tam-17);
+  font-weight: 600;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+
+.nueva__marco-en {
+  color: var(--niebla);
+  font-size: var(--tam-13);
+  line-height: 1.3;
+}
+
+.nueva__marco-texto {
+  color: var(--niebla);
+  font-size: var(--tam-13);
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.nueva__marco-oficial {
+  align-self: flex-start;
+  margin-top: var(--espacio-1);
+  padding: 2px var(--espacio-2);
+  border: 1px solid var(--linea-fuerte);
+  border-radius: var(--bisel-ficha);
+  corner-shape: bevel;
+  color: var(--esperanza);
+  font-size: var(--tam-13);
+  line-height: 1.35;
+}
+
+.nueva__error {
+  margin: 0;
+  color: var(--sangre);
+  font-size: var(--tam-15);
+  line-height: 1.4;
+}
+
+.nueva__pie {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: var(--capa-franjas);
+  padding: var(--espacio-3) 0 calc(var(--espacio-3) + env(safe-area-inset-bottom));
+  border-top: 1px solid var(--linea);
+  background: var(--tablon);
+  box-shadow: var(--canto);
+}
+
+.nueva__pie-interior {
+  display: flex;
+  width: min(960px, 100%);
+  margin: 0 auto;
+  padding: 0 var(--orilla);
+}
+
+.nueva__pie .boton {
+  width: 100%;
+}
+
+@media (min-width: 900px) {
+  .nueva__rejilla {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+}

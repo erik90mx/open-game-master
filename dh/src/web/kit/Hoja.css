@@ -1,0 +1,119 @@
+/* `.sheet` la pone el motor en todas sus ventanas: las nuestras y las que abre él (códice). */
+.sheet {
+  z-index: var(--capa-hojas);
+  max-height: 88dvh;
+  border: 1px solid var(--linea);
+  border-radius: var(--bisel-hoja);
+  corner-shape: bevel;
+  background: var(--panel);
+  box-shadow: var(--talla), var(--sombra-hoja);
+  overflow: hidden;
+}
+
+.sheet[role='dialog'] {
+  background: var(--panel);
+  box-shadow: var(--talla), var(--sombra-hoja);
+}
+
+.sheet > [aria-hidden='true'] {
+  display: none;
+}
+
+/* La primera fila visible (título y Cerrar) es un tablón a sangre. */
+:is(.sheet, [role='dialog']:has(.kit-book)) > div:has(> h2:not(.sr-only)) {
+  min-height: 56px;
+  margin: -8px -20px var(--espacio-4);
+  padding: 0 var(--espacio-4);
+  border-radius: var(--bisel-hoja);
+  background: var(--tablon);
+  box-shadow: var(--canto);
+}
+
+:is(.sheet, [role='dialog']:has(.kit-book)) > div:has(> h2:not(.sr-only)) h2:not(.sr-only) {
+  display: -webkit-box;
+  flex: 1 1 auto;
+  min-width: 0;
+  margin: 0;
+  overflow: hidden;
+  --hueso: var(--flor);
+  color: var(--flor);
+  font-family: var(--fuente-gotica);
+  font-size: 1.625rem;
+  font-weight: 600;
+  line-height: 1.05;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow-wrap: anywhere;
+}
+
+:is(.sheet, [role='dialog']:has(.kit-book)) button[aria-label^='Cerrar'] {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 var(--toque);
+  width: var(--toque);
+  height: var(--toque);
+  min-width: var(--toque);
+  min-height: var(--toque);
+  border-radius: var(--bisel-ficha);
+  corner-shape: bevel;
+  color: var(--marfil);
+}
+
+:is(.sheet, [role='dialog']:has(.kit-book)) button[aria-label^='Cerrar']:is(:hover, :active) {
+  background: var(--tablon-vivo);
+  color: var(--marfil);
+}
+
+:is(.sheet, [role='dialog']:has(.kit-book)) button[aria-label^='Cerrar'] svg {
+  width: 20px;
+  height: 20px;
+}
+
+/* El contenido llega a la orilla: así también el pie, y la barra de desplazamiento queda pegada al borde. */
+.sheet > div:last-child {
+  margin-inline: -20px;
+  padding-inline: 20px;
+}
+
+.sheet:has(.hoja__pie) {
+  padding-bottom: 0;
+}
+
+.hoja__pie {
+  position: sticky;
+  bottom: 0;
+  z-index: 1;
+  margin: var(--espacio-4) -20px 0;
+  padding: var(--espacio-3) 20px calc(var(--espacio-3) + env(safe-area-inset-bottom));
+  border-top: 1px solid var(--linea);
+  border-radius: 0;
+  background: var(--tablon);
+  box-shadow: var(--canto);
+}
+
+@media (min-width: 1024px) {
+  [role='dialog']:has(.kit-book) {
+    padding: 24px;
+  }
+
+  .sheet {
+    border-radius: var(--bisel-panel);
+  }
+
+  :is(.sheet, [role='dialog']:has(.kit-book)) > div:has(> h2:not(.sr-only)) {
+    margin: -24px -24px var(--espacio-4);
+    padding: 0 var(--espacio-6);
+  }
+
+  .sheet > div:last-child {
+    margin-inline: -24px;
+    padding-inline: 24px;
+  }
+
+  .hoja__pie {
+    margin: var(--espacio-4) -24px 0;
+    padding: var(--espacio-3) 24px calc(var(--espacio-3) + env(safe-area-inset-bottom));
+  }
+}

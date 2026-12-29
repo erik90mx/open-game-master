@@ -1,0 +1,30 @@
+.cargando {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--espacio-2);
+  min-height: 160px;
+  padding: var(--espacio-8) var(--espacio-4);
+  color: var(--niebla);
+  font-size: var(--tam-15);
+}
+
+.cargando__giro {
+  animation: cargando-girar var(--tiempo-dado) linear infinite;
+}
+
+@keyframes cargando-girar {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cargando__giro {
+    animation: none;
+  }
+}
+
+.app--con-cabecera .app__principal > .cargando {
+  min-height: calc(100dvh - 52px);
+}

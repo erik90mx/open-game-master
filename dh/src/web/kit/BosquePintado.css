@@ -1,0 +1,147 @@
+.bosque {
+  position: absolute;
+  inset: 0 calc(50% - 50vw) auto;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.bosque--alto {
+  height: 440px;
+}
+
+.bosque--franja {
+  height: 180px;
+}
+
+.bosque__pintura {
+  position: absolute;
+  inset: 0;
+  -webkit-mask-image: linear-gradient(black 60%, transparent);
+  mask-image: linear-gradient(black 60%, transparent);
+}
+
+.bosque--alto .bosque__pintura {
+  background: var(--arte-bosque) right -277px top -132px / auto 600px no-repeat;
+}
+
+.bosque--franja .bosque__pintura {
+  background: var(--arte-bosque) right -200px top -60px / auto 360px no-repeat;
+  -webkit-mask-image: linear-gradient(black 45%, transparent);
+  mask-image: linear-gradient(black 45%, transparent);
+}
+
+.bosque::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.bosque--alto::after {
+  background:
+    linear-gradient(90deg, rgb(12 23 24 / 0.86), rgb(12 23 24 / 0.2) 58%, transparent),
+    linear-gradient(transparent 55%, var(--noche));
+}
+
+.bosque--franja::after {
+  background:
+    linear-gradient(90deg, rgb(12 23 24 / 0.78), rgb(12 23 24 / 0.15) 70%, transparent),
+    linear-gradient(transparent 26%, rgb(12 23 24 / 0.58) 56%, var(--noche));
+}
+
+.bosque__luz {
+  position: absolute;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--hiedra) 45%, var(--marfil));
+  box-shadow: 0 0 8px 2px color-mix(in srgb, var(--hiedra) 45%, var(--marfil));
+  opacity: 0.45;
+  animation: bosque-luciernaga 9s ease-in-out infinite alternate;
+  will-change: opacity, transform;
+}
+
+.bosque__luz:nth-child(2) {
+  left: 54%;
+  top: 32%;
+  animation-duration: 8s;
+  animation-delay: -2s;
+}
+
+.bosque__luz:nth-child(3) {
+  left: 63%;
+  top: 68%;
+  animation-duration: 11s;
+  animation-delay: -5s;
+}
+
+.bosque__luz:nth-child(4) {
+  left: 72%;
+  top: 44%;
+  animation-duration: 7s;
+  animation-delay: -1s;
+}
+
+.bosque__luz:nth-child(5) {
+  left: 80%;
+  top: 74%;
+  animation-duration: 12s;
+  animation-delay: -8s;
+}
+
+.bosque__luz:nth-child(6) {
+  left: 88%;
+  top: 36%;
+  animation-duration: 9s;
+  animation-delay: -4s;
+}
+
+.bosque__luz:nth-child(7) {
+  left: 93%;
+  top: 60%;
+  animation-duration: 13s;
+  animation-delay: -11s;
+}
+
+@keyframes bosque-luciernaga {
+  from {
+    opacity: 0.25;
+    transform: translate3d(0, 0, 0) scale(0.85);
+  }
+
+  to {
+    opacity: 1;
+    transform: translate3d(8px, -14px, 0) scale(1.15);
+  }
+}
+
+@media (min-width: 700px) {
+  .bosque--franja {
+    height: 240px;
+  }
+
+  .bosque--franja .bosque__pintura {
+    background: var(--arte-bosque) 50% 55% / cover no-repeat;
+  }
+}
+
+@media (min-width: 1000px) {
+  .bosque--alto {
+    height: 640px;
+  }
+
+  .bosque--alto .bosque__pintura {
+    background: var(--arte-bosque) 50% 40% / cover no-repeat;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bosque__luz {
+    display: none;
+  }
+}
+
+html[data-reduced-motion='reduce'] .bosque__luz {
+  display: none;
+}

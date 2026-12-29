@@ -1,0 +1,291 @@
+.sala {
+  min-height: calc(100dvh - 52px);
+}
+
+.sala__contenido {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacio-4);
+  width: min(960px, 100%);
+  margin: 0 auto;
+  padding: 0 var(--orilla) var(--espacio-12);
+}
+
+.sala__arte {
+  width: 100%;
+  aspect-ratio: 16 / 7;
+  max-height: 280px;
+  border: 1px solid var(--linea);
+  border-radius: var(--bisel-panel);
+  corner-shape: bevel;
+  background: var(--musgo);
+  overflow: hidden;
+}
+
+.sala__arte-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.sala__rejilla {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--espacio-4);
+}
+
+.sala__panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacio-3);
+  min-width: 0;
+  padding: var(--espacio-4);
+  border: 1px solid var(--linea);
+  border-radius: var(--bisel-panel);
+  corner-shape: bevel;
+  background: var(--panel);
+  box-shadow: var(--talla);
+}
+
+.sala__panel-cabecera {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--espacio-3);
+}
+
+.sala__panel-titulo {
+  font-size: var(--tam-20);
+}
+
+.sala__codigo {
+  margin: 0;
+  color: var(--hueso);
+  font-family: var(--fuente-titulo);
+  font-size: var(--tam-46);
+  font-weight: 700;
+  line-height: 1;
+  font-variant-numeric: lining-nums;
+  overflow-wrap: anywhere;
+}
+
+.sala__codigo-acciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--espacio-2);
+}
+
+.sala__miembros {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacio-2);
+  list-style: none;
+}
+
+.sala__miembro {
+  display: flex;
+  align-items: center;
+  gap: var(--espacio-3);
+  min-width: 0;
+  padding: var(--espacio-2);
+  border: 1px solid var(--linea);
+  border-radius: var(--bisel-ficha);
+  corner-shape: bevel;
+  background: var(--hueco);
+  box-shadow: var(--canto-hondo);
+}
+
+.sala__miembro-info {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.sala__miembro-nombre {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--espacio-2);
+  margin: 0;
+  font-family: var(--fuente-titulo);
+  font-size: var(--tam-17);
+  font-weight: 600;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+
+.sala__rol {
+  color: var(--niebla);
+  font-family: var(--fuente-texto);
+  font-size: var(--tam-13);
+  font-weight: 400;
+}
+
+.sala__miembro-personaje {
+  margin: 0;
+  color: var(--niebla);
+  font-size: var(--tam-15);
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+
+.sala__crear {
+  text-decoration: none;
+}
+
+.sala__nota {
+  margin: 0;
+  color: var(--niebla);
+  font-size: var(--tam-15);
+  line-height: 1.4;
+  max-width: var(--renglon);
+}
+
+.sala__preparando {
+  display: flex;
+  align-items: center;
+  gap: var(--espacio-4);
+  padding: var(--espacio-4);
+  border: 1px solid var(--linea-fuerte);
+  border-radius: var(--bisel-panel);
+  corner-shape: bevel;
+  background: var(--panel);
+  box-shadow: var(--talla);
+}
+
+.sala__preparando p {
+  margin: 0;
+  font-size: var(--tam-17);
+  line-height: var(--interlinea-cronica);
+  max-width: var(--renglon);
+}
+
+.sala__hilo {
+  flex: 0 0 auto;
+  width: 4px;
+  height: 52px;
+  border-radius: var(--redondo);
+  background: linear-gradient(var(--esperanza), var(--miedo));
+  animation: sala-hilo-pulso 1.4s ease-in-out infinite alternate;
+}
+
+@keyframes sala-hilo-pulso {
+  from {
+    opacity: 0.35;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.sala__error {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: var(--espacio-3);
+  padding: var(--espacio-4);
+  border: 1px solid var(--sangre);
+  border-radius: var(--bisel-panel);
+  corner-shape: bevel;
+  background: var(--sangre-hondo);
+}
+
+.sala__error-icono {
+  flex: 0 0 auto;
+  margin-top: 2px;
+  color: var(--sangre);
+}
+
+.sala__error-cuerpo {
+  display: flex;
+  flex: 1 1 240px;
+  flex-direction: column;
+  gap: var(--espacio-1);
+  min-width: 0;
+}
+
+.sala__error-titulo {
+  margin: 0;
+  font-family: var(--fuente-titulo);
+  font-size: var(--tam-17);
+  font-weight: 600;
+}
+
+.sala__error-texto {
+  margin: 0;
+  font-size: var(--tam-15);
+  line-height: 1.4;
+}
+
+.sala__panel--empezar {
+  border-color: var(--linea-fuerte);
+}
+
+.sala__empezar-acciones {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--espacio-3);
+}
+
+.sala__motivo {
+  margin: 0;
+  color: var(--esperanza);
+  font-size: var(--tam-15);
+  line-height: 1.4;
+}
+
+@media (min-width: 700px) {
+  .sala__rejilla {
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sala__hilo {
+    animation: none;
+  }
+}
+
+.sala__quitar {
+  flex: 0 0 auto;
+}
+
+.sala__dejar {
+  align-self: flex-start;
+}
+
+.sala__panel--salir {
+  align-items: flex-start;
+}
+
+.sala__cuota {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: var(--espacio-3);
+  padding: var(--espacio-4);
+  border: 1px solid var(--linea);
+  border-radius: var(--bisel-panel);
+  corner-shape: bevel;
+  background: var(--panel);
+  box-shadow: var(--talla);
+}
+
+.sala__cuota .sala__error-cuerpo {
+  flex: 1 1 200px;
+}
+
+.sala__personaje {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--espacio-2);
+}
+
+.sala__personaje .sala__nota {
+  flex: 1 1 200px;
+}

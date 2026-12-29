@@ -1,0 +1,87 @@
+.franja {
+  min-width: 0;
+  max-width: 100%;
+  background: var(--panel);
+  box-shadow: var(--talla);
+  border-top: 1px solid var(--linea);
+  border-bottom: 1px solid var(--linea);
+}
+
+.franja__boton {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  width: 100%;
+  min-height: calc(var(--mesa-franja) - 2px);
+  padding: 2px var(--orilla);
+  border: 0;
+  background: var(--transparente);
+  color: var(--hueso);
+  text-align: left;
+  cursor: pointer;
+  transition: background-color var(--tiempo-toque) ease;
+}
+
+.franja__boton:hover,
+.franja__boton:active {
+  background: var(--tablon-vivo);
+}
+
+.franja__estado {
+  display: flex;
+  justify-content: center;
+  gap: var(--espacio-2);
+  max-width: 100%;
+  color: var(--niebla);
+  font-size: var(--tam-13);
+  line-height: 1.1;
+  white-space: nowrap;
+}
+
+.franja__nivel {
+  color: var(--brote);
+}
+
+.franja__condicion {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.franja__recursos {
+  display: flex;
+  align-items: center;
+  justify-content: space-evenly;
+  gap: var(--espacio-2);
+  width: 100%;
+  max-width: 28rem;
+}
+
+.franja__recurso {
+  display: flex;
+  min-width: 0;
+}
+
+.franja__recursos .casillas {
+  flex-wrap: nowrap;
+  min-width: 0;
+  gap: 2px;
+}
+
+.franja__recursos .casillas__marca {
+  width: 12px;
+  height: 18px;
+  min-width: 0;
+}
+
+.franja__recurso:has(.casillas--numero) {
+  flex-shrink: 0;
+}
+
+.franja__recursos .casillas--numero {
+  gap: var(--espacio-1);
+  min-height: 20px;
+  padding: 0 var(--espacio-1);
+  font-size: var(--tam-13);
+}

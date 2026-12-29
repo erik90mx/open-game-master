@@ -1,0 +1,23 @@
+.retrato {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  border: 1px solid var(--linea-fuerte);
+  border-radius: var(--bisel-ficha);
+  corner-shape: bevel;
+  background: var(--bosque);
+  color: var(--hueso);
+  overflow: hidden;
+}
+
+.retrato--imagen {
+  object-fit: cover;
+}
+
+.retrato__letra {
+  font-family: var(--fuente-titulo);
+  font-size: var(--tam-20);
+  font-weight: 600;
+  line-height: 1;
+}

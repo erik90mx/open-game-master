@@ -1,0 +1,871 @@
+/* Ropa de Ajustes, Panel y Amigos: viaja con esas páginas y todo vive bajo .cuenta.
+   Las listas que Radix abre fuera de la columna se visten en motor.css. */
+
+@import "../motor/estilos-cuenta.gen.css" layer(components);
+
+.cuenta {
+  position: relative;
+  min-height: 100dvh;
+  color: var(--hueso);
+  font-family: var(--fuente-texto);
+}
+
+/* Columna: 760 px para Ajustes y Amigos, 1080 para el Panel, que así enseña sus siete pestañas. */
+.cuenta .cuenta-pagina {
+  position: relative;
+  width: 100%;
+  max-width: 760px;
+  margin: 0 auto;
+}
+
+.cuenta:has(.seg-control) .cuenta-pagina {
+  max-width: 1080px;
+}
+
+.cuenta > main,
+.cuenta .cuenta-pagina > main {
+  width: 100%;
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 0 var(--orilla) calc(var(--toque) + var(--espacio-12) + env(safe-area-inset-bottom));
+}
+
+.cuenta .cuenta-pagina > main {
+  max-width: none;
+  margin: 0;
+}
+
+.cuenta:has(.seg-control) > main {
+  max-width: 1080px;
+}
+
+/* Encabezado: franja del bosque y título en Gotisch como Encabezado. */
+.cuenta .cuenta-pagina > main > header,
+.cuenta > main > header {
+  position: relative;
+  z-index: 0;
+  isolation: isolate;
+  min-height: 180px;
+  margin: 0 calc(var(--orilla) * -1) var(--espacio-6);
+  padding: calc(var(--toque) + var(--espacio-3)) var(--orilla) var(--espacio-6)
+    calc(var(--orilla) + var(--toque) + var(--espacio-3));
+  align-items: center;
+  border: 0;
+}
+
+.cuenta .cuenta-pagina > main > header::before,
+.cuenta > main > header::before {
+  content: '';
+  position: absolute;
+  inset: 0 calc(50% - 50vw);
+  z-index: -1;
+  background:
+    linear-gradient(
+      90deg,
+      color-mix(in srgb, var(--noche) 78%, var(--transparente)),
+      color-mix(in srgb, var(--noche) 15%, var(--transparente)) 70%,
+      var(--transparente)
+    ),
+    linear-gradient(
+      var(--transparente) 26%,
+      color-mix(in srgb, var(--noche) 58%, var(--transparente)) 56%,
+      var(--noche)
+    ),
+    var(--arte-bosque) right -200px top -60px / auto 360px no-repeat,
+    var(--bosque);
+  -webkit-mask-image: linear-gradient(var(--noche) 62%, var(--transparente));
+  mask-image: linear-gradient(var(--noche) 62%, var(--transparente));
+}
+
+.cuenta .cuenta-volver {
+  position: absolute;
+  top: calc(var(--toque) + var(--espacio-3));
+  left: var(--orilla);
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--toque);
+  height: var(--toque);
+  min-height: var(--toque);
+  border: 1px solid var(--corteza-clara);
+  border-radius: var(--bisel-boton);
+  corner-shape: bevel;
+  background: var(--tablon);
+  box-shadow: var(--canto);
+  color: var(--marfil);
+  text-decoration: none;
+}
+
+.cuenta .cuenta-volver:hover,
+.cuenta .cuenta-volver:active {
+  background: var(--tablon-vivo);
+  color: var(--hueso);
+}
+
+.cuenta .cuenta-pagina > main > header h1,
+.cuenta > main > header h1,
+.cuenta .gold-title {
+  font-family: var(--fuente-gotica);
+  font-size: clamp(var(--tam-34), 8vw, var(--tam-46));
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: 0;
+  color: var(--flor) !important;
+  background: none;
+  background-image: none;
+  -webkit-background-clip: border-box;
+  background-clip: border-box;
+  -webkit-text-fill-color: currentColor;
+  filter: none;
+  text-shadow: var(--sombra-letra);
+}
+
+.cuenta .cuenta-pagina > main > header p,
+.cuenta > main > header p {
+  color: var(--hueso);
+  font-size: var(--tam-15);
+  line-height: 1.4;
+  text-shadow: 0 1px 3px var(--noche);
+}
+
+.cuenta .page-glyph {
+  border-color: var(--corteza-clara);
+  background: var(--musgo);
+  box-shadow: var(--canto);
+}
+
+/* Secciones: tarjetas de musgo tallado. */
+.cuenta .panel {
+  min-width: 0;
+  border: 1px solid var(--linea) !important;
+  border-radius: var(--bisel-panel) !important;
+  corner-shape: bevel;
+  background: var(--panel) !important;
+  box-shadow: var(--talla) !important;
+  color: var(--hueso);
+}
+
+.cuenta .panel::before,
+.cuenta .panel::after {
+  content: none !important;
+  display: none !important;
+}
+
+.cuenta .panel > *,
+.cuenta .space-y-4,
+.cuenta .space-y-3,
+.cuenta .stagger,
+.cuenta .stagger-up {
+  min-width: 0;
+}
+
+.cuenta .section-head-title {
+  font-family: var(--fuente-titulo);
+  font-size: var(--tam-20);
+  font-weight: 600;
+  line-height: 1.15;
+  color: var(--hueso);
+}
+
+.cuenta .section-head-aside {
+  color: var(--niebla);
+  font-size: var(--tam-13);
+}
+
+/* La cinta de alcance, ficha legible. */
+.cuenta .eyebrow {
+  font-family: var(--fuente-titulo);
+  font-size: var(--tam-13);
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--niebla);
+}
+
+.cuenta .cuenta-cinta {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+  padding: 2px var(--espacio-2);
+  border: 1px solid var(--linea);
+  border-radius: var(--bisel-ficha);
+  corner-shape: bevel;
+  background: var(--hueco);
+  font-size: var(--tam-13);
+  line-height: 1.15;
+}
+
+.cuenta .cuenta-cinta--doble {
+  color: var(--hiedra);
+  border-color: color-mix(in srgb, var(--hiedra) 45%, var(--linea));
+}
+
+.cuenta .cuenta-cinta--solo {
+  color: var(--niebla);
+}
+
+/* Campos en --hueco, de 44 px. */
+.cuenta :is(input:not([type='checkbox']):not([type='radio']):not([type='color']):not([type='file']), textarea, select) {
+  min-height: var(--toque, 44px);
+  border: 1px solid var(--linea-fuerte) !important;
+  border-radius: var(--bisel-ficha);
+  corner-shape: bevel;
+  background: var(--hueco) !important;
+  box-shadow: var(--canto-hondo);
+  color: var(--hueso);
+  font-family: var(--fuente-texto);
+  font-size: var(--tam-16);
+}
+
+.cuenta :is(input, textarea)::placeholder {
+  color: var(--niebla);
+}
+
+.cuenta :is(input:not([type='checkbox']):not([type='radio']), textarea, select):focus-visible {
+  outline: var(--foco-ancho) solid var(--esperanza);
+  outline-offset: var(--foco-sep);
+}
+
+/* Interruptores: tablón apagado y oro encendido. */
+.cuenta .kit-switch[role='switch'] {
+  position: relative;
+  width: 44px;
+  height: 26px;
+  min-height: 26px;
+  border: 1px solid var(--linea-fuerte);
+  border-radius: var(--redondo);
+  background: var(--hueco);
+  box-shadow: var(--canto-hondo);
+}
+
+.cuenta .kit-switch[aria-checked='true'] {
+  border-color: var(--esperanza);
+  background: var(--oro);
+  box-shadow: var(--canto-oro);
+}
+
+/* El blanco para el dedo sigue siendo de 44 px. */
+.cuenta .kit-switch[role='switch']::before {
+  content: '';
+  position: absolute;
+  inset: -10px 0;
+}
+
+.cuenta .kit-switch-knob {
+  background: var(--niebla);
+  border: 1px solid var(--corteza-honda);
+  box-shadow: 0 1px 3px color-mix(in srgb, var(--noche) 70%, var(--transparente));
+}
+
+.cuenta .kit-switch[aria-checked='true'] .kit-switch-knob,
+.cuenta [data-state='checked'] > .kit-switch[data-menu-switch] .kit-switch-knob {
+  background: var(--tinta);
+  border-color: var(--tinta);
+}
+
+.cuenta .kit-switch:focus-visible {
+  outline: var(--foco-ancho) solid var(--esperanza);
+  outline-offset: var(--foco-sep);
+  box-shadow: none;
+}
+
+/* Listas y opciones. */
+.cuenta .kit-select {
+  min-height: var(--toque, 44px);
+  height: auto;
+  border: 1px solid var(--linea-fuerte);
+  border-radius: var(--bisel-ficha);
+  corner-shape: bevel;
+  background: var(--hueco);
+  box-shadow: var(--canto-hondo);
+  color: var(--hueso);
+  font-size: var(--tam-15);
+}
+
+.cuenta .kit-select:hover,
+.cuenta .kit-select[data-state='open'] {
+  border-color: var(--esperanza);
+}
+
+.cuenta .kit-select:focus-visible {
+  outline: var(--foco-ancho) solid var(--esperanza);
+  outline-offset: var(--foco-sep);
+  box-shadow: var(--canto-hondo);
+}
+
+.cuenta .kit-select-chevron {
+  color: var(--niebla);
+}
+
+.cuenta .kit-stepper {
+  min-height: var(--toque);
+  border: 1px solid var(--linea-fuerte);
+  border-radius: var(--bisel-ficha);
+  corner-shape: bevel;
+  background: var(--hueco);
+  box-shadow: var(--canto-hondo);
+}
+
+.cuenta .kit-stepper-btn {
+  min-width: var(--toque);
+  min-height: var(--toque);
+  color: var(--hueso);
+  background: var(--tablon);
+}
+
+.cuenta .kit-stepper-btn:hover:not(:disabled) {
+  background: var(--tablon-vivo);
+  color: var(--flor);
+}
+
+.cuenta .kit-stepper-figure {
+  color: var(--hueso);
+}
+
+.cuenta .kit-slider input[type='range'] {
+  min-height: var(--toque);
+}
+
+.cuenta .kit-select-sm {
+  min-height: var(--toque);
+}
+
+.cuenta .seg-control {
+  border: 1px solid var(--corteza-clara);
+  border-radius: var(--bisel-boton);
+  corner-shape: bevel;
+  background: var(--tablon);
+  box-shadow: var(--canto);
+}
+
+.cuenta .seg-control [role='radio'] {
+  min-height: var(--toque);
+  border-radius: var(--bisel-boton);
+  corner-shape: bevel;
+  color: var(--marfil);
+  font-family: var(--fuente-titulo);
+  font-size: var(--tam-15);
+}
+
+.cuenta .seg-control [role='radio']:not([aria-checked='true']):hover {
+  background: var(--tablon-vivo);
+}
+
+.cuenta .seg-control [aria-checked='true'] {
+  background: var(--oro);
+  color: var(--tinta);
+  box-shadow: var(--canto-oro);
+}
+
+.cuenta .theme-card {
+  min-height: var(--toque);
+  border: 1px solid var(--corteza-clara);
+  border-radius: var(--bisel-ficha);
+  corner-shape: bevel;
+  background: var(--tablon);
+  box-shadow: var(--canto);
+  color: var(--marfil);
+  font-size: var(--tam-15);
+}
+
+.cuenta .theme-card:hover {
+  border-color: var(--linea-fuerte);
+  background: var(--tablon-vivo);
+  color: var(--hueso);
+}
+
+.cuenta .theme-card[aria-pressed='true'],
+.cuenta .theme-card[data-on] {
+  border-color: var(--esperanza);
+  background: var(--oro);
+  box-shadow: var(--canto-oro);
+  color: var(--tinta);
+}
+
+.cuenta .theme-card:is([aria-pressed='true'], [data-on]) * {
+  color: inherit;
+}
+
+.cuenta .appearance-brightness {
+  border: 1px solid var(--linea-fuerte);
+  border-radius: var(--bisel-ficha);
+  corner-shape: bevel;
+  background: var(--hueco);
+}
+
+.cuenta .appearance-brightness button {
+  min-height: var(--toque);
+  border-radius: var(--bisel-ficha);
+  corner-shape: bevel;
+  color: var(--niebla);
+  font-size: var(--tam-15);
+}
+
+.cuenta .appearance-brightness button[aria-pressed='true'] {
+  background: var(--oro);
+  color: var(--tinta);
+  box-shadow: var(--canto-oro);
+}
+
+.cuenta .appearance-brightness button:not([aria-pressed='true']):hover {
+  background: var(--tablon-vivo);
+  color: var(--hueso);
+}
+
+.cuenta .display-option-label {
+  color: var(--hueso);
+  font-family: var(--fuente-titulo);
+  font-size: var(--tam-15);
+}
+
+.cuenta .display-option-value,
+.cuenta .display-size-glyph,
+.cuenta .appearance-note {
+  color: var(--niebla);
+  font-size: var(--tam-13);
+}
+
+.cuenta .display-reset {
+  min-height: var(--toque);
+  border: 1px solid var(--corteza-clara);
+  border-radius: var(--bisel-ficha);
+  corner-shape: bevel;
+  background: var(--tablon);
+  box-shadow: var(--canto);
+  color: var(--marfil);
+}
+
+.cuenta .display-options {
+  border-top-color: var(--linea);
+}
+
+.cuenta .appearance-option {
+  border: 1px solid var(--linea);
+  border-radius: var(--bisel-panel);
+  corner-shape: bevel;
+  background: var(--panel);
+  box-shadow: var(--talla);
+  color: var(--hueso);
+}
+
+.cuenta .appearance-option[aria-pressed='true'] {
+  border-color: var(--esperanza);
+  background: var(--tablon-elegido);
+  box-shadow: var(--canto-elegido);
+}
+
+/* Fichas, pastillas, listas y filas. */
+.cuenta .plate-row {
+  border: 1px solid var(--linea);
+  border-radius: var(--bisel-ficha);
+  corner-shape: bevel;
+  background: var(--panel);
+  box-shadow: var(--talla);
+  color: var(--hueso);
+}
+
+.cuenta .plate-row:hover,
+.cuenta .plate-row:focus-within {
+  border-color: var(--linea-fuerte);
+  box-shadow: var(--talla);
+}
+
+.cuenta .plate-chip,
+.cuenta .pk-chip {
+  border: 1px solid var(--linea);
+  border-radius: var(--redondo);
+  background: var(--hueco);
+  color: var(--hueso);
+  font-size: var(--tam-13);
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.cuenta .plate-chip[data-tone='red'] {
+  border-color: var(--sangre);
+  background: var(--sangre-hondo);
+  color: var(--hueso);
+}
+
+.cuenta .plate-chip[data-tone='orange'] {
+  border-color: var(--hiedra);
+  background: var(--hueco);
+  color: var(--hiedra);
+}
+
+.cuenta .plate-chip[data-tone='indigo'] {
+  border-color: var(--acero);
+  background: var(--hueco);
+  color: var(--acero);
+}
+
+.cuenta .pk-pill,
+.cuenta .pk-setting {
+  border: 1px solid var(--corteza-clara);
+  border-radius: var(--bisel-ficha);
+  corner-shape: bevel;
+  background: var(--tablon);
+  box-shadow: var(--canto);
+  color: var(--niebla);
+  font-size: var(--tam-13);
+}
+
+.cuenta .pk-pill[data-on],
+.cuenta .pk-setting[data-on] {
+  border-color: var(--esperanza);
+  background: var(--tablon-elegido);
+  box-shadow: var(--canto-elegido);
+  color: var(--flor);
+}
+
+.cuenta .count-pop {
+  border: 1px solid var(--linea);
+  border-radius: var(--redondo);
+  background: var(--musgo);
+  color: var(--hueso);
+  font-family: var(--fuente-texto);
+  font-size: var(--tam-13);
+}
+
+.cuenta .medallion {
+  border: 1px solid var(--corteza-clara);
+  background: var(--musgo);
+  box-shadow: var(--canto);
+}
+
+.cuenta .online-candle {
+  border-color: var(--noche);
+  background: var(--brote);
+  box-shadow: 0 0 8px color-mix(in srgb, var(--brote) 70%, var(--transparente));
+  animation: none;
+}
+
+/* Botones y enlaces. */
+.cuenta .theme-key {
+  min-height: var(--toque);
+  border: 1px solid var(--corteza-clara);
+  border-radius: var(--bisel-boton);
+  corner-shape: bevel;
+  background: var(--tablon);
+  box-shadow: var(--canto);
+  color: var(--marfil);
+  font-family: var(--fuente-titulo);
+  font-size: var(--tam-15);
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.cuenta .theme-key:hover,
+.cuenta .theme-key:active {
+  border-color: var(--linea-fuerte);
+  background: var(--tablon-vivo);
+  color: var(--hueso);
+}
+
+.cuenta .theme-key-primary {
+  border-color: var(--esperanza);
+  background: var(--oro);
+  box-shadow: var(--canto-oro);
+  color: var(--tinta) !important;
+}
+
+.cuenta .theme-key-primary:hover,
+.cuenta .theme-key-primary:active {
+  background: var(--oro-vivo);
+  color: var(--tinta) !important;
+}
+
+.cuenta .theme-key-primary:disabled {
+  border-color: var(--linea);
+  background: var(--hueco);
+  box-shadow: var(--canto-hondo);
+  color: var(--niebla) !important;
+}
+
+.cuenta .theme-key-danger,
+.cuenta .bg-red-950\/50 {
+  border-color: var(--sangre) !important;
+  background: var(--sangre-hondo) !important;
+  box-shadow: none !important;
+  color: var(--hueso) !important;
+}
+
+.cuenta .theme-key-danger:hover,
+.cuenta .bg-red-950\/50:hover {
+  background: var(--sangre) !important;
+  color: var(--tinta) !important;
+}
+
+.cuenta a:not(.theme-key):not(.cuenta-volver) {
+  color: var(--hueso);
+  text-underline-offset: 0.16em;
+}
+
+.cuenta a:not(.theme-key):not(.cuenta-volver):hover {
+  color: var(--flor);
+}
+
+/* Índice de secciones: pastillas que se deslizan en celular, columna en computadora. */
+.cuenta .contents-rail {
+  position: sticky;
+  top: var(--espacio-2);
+  z-index: 5;
+  display: flex;
+  flex-wrap: nowrap;
+  gap: var(--espacio-2);
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+  padding: var(--espacio-2);
+  border: 1px solid var(--linea) !important;
+  border-radius: var(--bisel-panel) !important;
+  corner-shape: bevel;
+  background: var(--panel) !important;
+  box-shadow: var(--talla) !important;
+}
+
+.cuenta .contents-rail::-webkit-scrollbar {
+  display: none;
+}
+
+.cuenta .contents-rail > a,
+.cuenta .contents-rail > button {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: var(--espacio-1);
+  min-height: var(--toque);
+  padding: 0 var(--espacio-3);
+  border: 1px solid var(--corteza-clara);
+  border-radius: var(--bisel-boton);
+  corner-shape: bevel;
+  background: var(--tablon);
+  box-shadow: var(--canto);
+  color: var(--niebla);
+  font-family: var(--fuente-titulo);
+  font-size: var(--tam-15);
+  white-space: nowrap;
+}
+
+.cuenta .contents-rail > a:hover,
+.cuenta .contents-rail > button:hover {
+  border-color: var(--linea-fuerte);
+  background: var(--tablon-vivo);
+  color: var(--hueso);
+}
+
+.cuenta .contents-rail > a:focus-visible,
+.cuenta .contents-rail > button:focus-visible {
+  outline: var(--foco-ancho) solid var(--esperanza);
+  outline-offset: var(--foco-sep);
+}
+
+/* La animación de entrada dejaba puesto su transform, y con él la barra de guardar
+   se quedaba al final de la página en vez de fija abajo. */
+.cuenta .motion-tab {
+  animation-fill-mode: backwards;
+}
+
+/* La barra de guardar: viga de tablón fija abajo, con zona segura. */
+.cuenta .admin-savebar {
+  position: fixed;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 40;
+  margin: 0;
+  padding: var(--espacio-3) max(var(--orilla), calc((100vw - 1080px) / 2 + var(--orilla)))
+    calc(var(--espacio-3) + env(safe-area-inset-bottom));
+  border: 0;
+  border-top: 1px solid var(--corteza-clara);
+  border-radius: 0;
+  background: var(--tablon);
+  box-shadow: var(--canto);
+  color: var(--hueso);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+.cuenta .admin-savebar[data-dirty] {
+  border-top-color: var(--esperanza);
+  box-shadow: var(--canto);
+}
+
+.cuenta :has(> .admin-savebar) {
+  padding-bottom: calc(var(--toque) + var(--espacio-12) + env(safe-area-inset-bottom));
+}
+
+/* Peligro: borde y título en --sangre. */
+.cuenta .danger-zone {
+  border-color: var(--sangre) !important;
+  background:
+    repeating-linear-gradient(
+      135deg,
+      var(--sangre) 0 10px,
+      var(--sangre-hondo) 10px 20px
+    ) top left / 100% 5px no-repeat,
+    linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--sangre) 16%, var(--transparente)),
+      color-mix(in srgb, var(--sangre) 4%, var(--transparente)) 55%,
+      var(--transparente)
+    ),
+    var(--panel) !important;
+  box-shadow: var(--talla) !important;
+}
+
+.cuenta .danger-zone .section-head-title,
+.cuenta .danger-zone .eyebrow,
+.cuenta .danger-zone .section-head-aside {
+  color: var(--sangre) !important;
+}
+
+/* Tablas de Uso y Usuarios: se desplazan dentro de su caja, no la página. */
+.cuenta .overflow-x-auto {
+  max-width: 100%;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  -webkit-overflow-scrolling: touch;
+}
+
+.cuenta table {
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: var(--tam-13);
+}
+
+.cuenta td {
+  overflow-wrap: anywhere;
+}
+
+.cuenta th {
+  white-space: nowrap;
+}
+
+/* Tarjetas del programa agente y códigos copiables. */
+.cuenta .hx-card {
+  border: 1px solid var(--linea);
+  border-radius: var(--bisel-panel);
+  corner-shape: bevel;
+  background: var(--tablon);
+  box-shadow: var(--canto);
+  color: var(--hueso);
+}
+
+.cuenta .hx-card[aria-checked='true'] {
+  border-color: var(--esperanza);
+  background: var(--tablon-elegido);
+  box-shadow: var(--canto-elegido);
+}
+
+.cuenta .hx-card[data-unavailable='true'] {
+  background: var(--hueco);
+  box-shadow: var(--canto-hondo);
+  color: var(--niebla);
+}
+
+.cuenta .hx-mark {
+  border: 1px solid var(--corteza-clara);
+  border-radius: var(--bisel-ficha);
+  background: var(--musgo);
+  color: var(--marfil);
+}
+
+.cuenta .hx-pill,
+.cuenta .hx-chip {
+  border: 1px solid var(--linea);
+  border-radius: var(--redondo);
+  background: var(--hueco);
+  color: var(--hueso);
+  font-size: var(--tam-13);
+}
+
+.cuenta .hx-pill[data-tone='ready'] {
+  border-color: var(--brote);
+  color: var(--brote);
+}
+
+.cuenta .hx-pill[data-tone='warn'] {
+  border-color: var(--esperanza);
+  color: var(--esperanza);
+}
+
+.cuenta .hx-pill[data-tone='bad'] {
+  border-color: var(--sangre);
+  color: var(--sangre);
+}
+
+.cuenta .hx-code {
+  border: 1px solid var(--linea-fuerte);
+  border-radius: var(--bisel-ficha);
+  corner-shape: bevel;
+  background: var(--hueco);
+  box-shadow: var(--canto-hondo);
+  color: var(--hueso);
+}
+
+.cuenta .hx-meter {
+  background: var(--hueco);
+  border-radius: var(--redondo);
+  overflow: hidden;
+}
+
+.cuenta .hx-meter > span {
+  background: var(--hueso);
+}
+
+.cuenta .hx-meter[data-high='true'] > span {
+  background: var(--sangre);
+}
+
+@media (min-width: 700px) {
+  .cuenta .cuenta-pagina > main > header::before,
+  .cuenta > main > header::before {
+    background:
+      linear-gradient(
+        90deg,
+        color-mix(in srgb, var(--noche) 78%, var(--transparente)),
+        color-mix(in srgb, var(--noche) 15%, var(--transparente)) 70%,
+        var(--transparente)
+      ),
+      linear-gradient(
+        var(--transparente) 26%,
+        color-mix(in srgb, var(--noche) 58%, var(--transparente)) 56%,
+        var(--noche)
+      ),
+      var(--arte-bosque) 50% 55% / cover no-repeat,
+      var(--bosque);
+  }
+}
+
+@media (min-width: 1024px) {
+  .cuenta :is(.stagger-up, .space-y-4):has(> .contents-rail) {
+    display: grid;
+    grid-template-columns: 210px minmax(0, 1fr);
+    align-items: start;
+    gap: var(--espacio-4);
+  }
+
+  .cuenta :is(.stagger-up, .space-y-4):has(> .contents-rail) > * + * {
+    margin-top: 0 !important;
+  }
+
+  .cuenta :is(.stagger-up, .space-y-4):has(> .contents-rail) > .contents-rail {
+    grid-column: 1;
+    grid-row: 1 / span 99;
+    flex-direction: column;
+    flex-wrap: nowrap;
+    align-items: stretch;
+    overflow-x: hidden;
+    overflow-y: auto;
+    max-height: calc(100dvh - var(--espacio-8));
+    top: var(--espacio-4);
+  }
+
+  .cuenta :is(.stagger-up, .space-y-4):has(> .contents-rail) > :not(.contents-rail) {
+    grid-column: 2;
+  }
+}

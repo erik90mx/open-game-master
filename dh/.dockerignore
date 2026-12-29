@@ -1,0 +1,10 @@
+fuentes
+datos
+test
+docs
+.git
+node_modules
+motor/.git
+src/web/motor/*.gen.*
+despliegue/.env
+despliegue/compose.casa.yml

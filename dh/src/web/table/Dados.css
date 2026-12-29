@@ -1,0 +1,116 @@
+.dados__bandeja {
+  position: fixed;
+  inset: 0 0 min(232px, 35dvh) 0;
+  z-index: 40;
+  pointer-events: none;
+  contain: layout;
+}
+
+.dados__velo {
+  position: fixed;
+  inset: 0;
+  z-index: 39;
+  background: var(--velo);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 200ms ease;
+}
+
+.dados__velo--visible {
+  opacity: 1;
+}
+
+.dados__ficha {
+  position: fixed;
+  bottom: calc(var(--espacio-4) + env(safe-area-inset-bottom));
+  left: 50%;
+  z-index: 41;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--espacio-2);
+  width: min(420px, calc(100% - 32px));
+  max-width: 100%;
+  padding: var(--espacio-4);
+  transform: translateX(-50%);
+  border: 1px solid var(--linea-fuerte);
+  border-radius: var(--bisel-panel);
+  corner-shape: bevel;
+  background: var(--panel);
+  box-shadow: var(--talla);
+  color: var(--hueso);
+  text-align: center;
+  cursor: pointer;
+}
+
+.dados__ficha--critico {
+  border-color: var(--esperanza);
+  background: var(--esperanza-hondo);
+}
+
+.dados__par {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--espacio-4);
+  max-width: 100%;
+}
+
+.dados__total {
+  margin: 0;
+  color: var(--hueso);
+  font-family: var(--fuente-titulo);
+  font-size: var(--tam-64);
+  font-weight: 700;
+  font-variant-numeric: lining-nums;
+  line-height: 1;
+}
+
+.dados__critico {
+  margin: 0;
+  padding: 2px var(--espacio-3);
+  border: 1px solid var(--esperanza);
+  border-radius: var(--bisel-ficha);
+  corner-shape: bevel;
+  color: var(--esperanza);
+  font-family: var(--fuente-titulo);
+  font-size: var(--tam-17);
+  font-weight: 600;
+}
+
+.dados__frase {
+  margin: 0;
+  max-width: 34ch;
+  font-size: var(--tam-17);
+  line-height: 1.4;
+}
+
+.dados__frase--esperanza {
+  color: var(--esperanza);
+}
+
+.dados__frase--miedo {
+  color: var(--miedo);
+}
+
+.dados__frase--neutro {
+  color: var(--hueso);
+}
+
+.dados__dano {
+  margin: 0;
+  color: var(--sangre);
+  font-size: var(--tam-15);
+}
+
+@media (min-width: 700px) {
+  .dados__par {
+    gap: var(--espacio-6);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dados__velo {
+    transition: none;
+  }
+}

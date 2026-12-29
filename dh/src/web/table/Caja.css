@@ -1,0 +1,301 @@
+.caja {
+  position: relative;
+  display: flex;
+  flex: 0 0 auto;
+  flex-direction: column;
+  gap: var(--espacio-1);
+  width: 100%;
+  padding: var(--espacio-1) var(--orilla);
+  border-top: 1px solid var(--linea);
+  background: transparent;
+}
+
+.caja__casilla {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--espacio-2);
+  min-width: 0;
+  padding: var(--espacio-1) var(--espacio-2) var(--espacio-1) var(--espacio-3);
+  border: 1px solid var(--corteza-clara);
+  border-radius: var(--bisel-ficha);
+  corner-shape: bevel;
+  background: var(--tablon);
+  box-shadow: var(--canto);
+  color: var(--hueso);
+  font-size: var(--tam-15);
+}
+
+.caja__casilla-texto {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.caja__casilla-quitar {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  width: var(--toque);
+  min-width: var(--toque);
+  height: var(--toque);
+  min-height: var(--toque);
+  padding: 0;
+  border: 0;
+  border-radius: var(--bisel-boton);
+  background: transparent;
+  color: var(--niebla);
+  cursor: pointer;
+}
+
+.caja__casilla-quitar:hover,
+.caja__casilla-quitar:active {
+  background: var(--tablon-vivo);
+  color: var(--hueso);
+}
+
+.caja__sugerencias {
+  display: flex;
+  align-items: stretch;
+  gap: var(--espacio-2);
+  min-width: 0;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x proximity;
+  scrollbar-width: thin;
+  padding-bottom: 2px;
+}
+
+.caja__sugerencia {
+  display: flex;
+  align-items: center;
+  flex: 0 0 auto;
+  max-width: min(260px, 78vw);
+  min-height: var(--toque);
+  max-height: calc(2.5em + 18px);
+  padding: var(--espacio-2) var(--espacio-3);
+  border: 1px solid color-mix(in srgb, var(--flor) 34%, transparent);
+  border-radius: var(--bisel-ficha);
+  corner-shape: bevel;
+  background: color-mix(in srgb, var(--flor) 7%, transparent);
+  color: var(--hueso);
+  font-family: var(--fuente-texto);
+  font-size: var(--tam-15);
+  line-height: 1.25;
+  text-align: left;
+  overflow: hidden;
+  scroll-snap-align: start;
+  cursor: pointer;
+  animation: caja-sugerencia-entrar var(--tiempo-abrir) var(--curva-hoja) both;
+}
+
+.caja__sugerencia:nth-child(2) {
+  animation-delay: 40ms;
+}
+
+.caja__sugerencia:nth-child(3) {
+  animation-delay: 80ms;
+}
+
+.caja__sugerencia-texto {
+  display: -webkit-box;
+  line-clamp: 2;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+}
+
+@keyframes caja-sugerencia-entrar {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.caja__sugerencia:hover,
+.caja__sugerencia:active {
+  background: var(--tablon-vivo);
+}
+
+.caja__fila {
+  display: flex;
+  align-items: flex-end;
+  gap: var(--espacio-2);
+  min-width: 0;
+}
+
+.caja__aside {
+  display: inline-flex;
+  align-items: center;
+  flex: 0 0 auto;
+  gap: 4px;
+  min-width: var(--toque);
+  min-height: var(--toque);
+  padding: 0 var(--espacio-2);
+  border: 1px solid var(--corteza-clara);
+  border-radius: var(--bisel-ficha);
+  corner-shape: bevel;
+  background: var(--tablon);
+  box-shadow: var(--canto);
+  color: var(--niebla);
+  font-family: var(--fuente-titulo);
+  font-size: var(--tam-13);
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.caja__aside svg {
+  flex: 0 0 auto;
+}
+
+.caja__aside:hover {
+  background: var(--tablon-vivo);
+  color: var(--hueso);
+}
+
+.caja__aside--activo {
+  border-color: var(--linea-fuerte);
+  background: var(--tablon-vivo);
+  color: var(--hueso);
+}
+
+.caja__texto {
+  flex: 1 1 auto;
+  min-width: 120px;
+  min-height: var(--toque);
+  max-height: calc(1.3em * 5 + 20px);
+  padding: 7px var(--espacio-3);
+  border: 1px solid var(--linea-fuerte);
+  border-radius: var(--bisel-ficha);
+  corner-shape: bevel;
+  background: var(--hueco);
+  box-shadow: var(--canto-hondo);
+  color: var(--hueso);
+  font-family: var(--fuente-texto);
+  font-size: var(--tam-17);
+  line-height: 1.3;
+  resize: none;
+  overflow-y: hidden;
+}
+
+.caja__texto::placeholder {
+  color: var(--niebla);
+  opacity: 0.85;
+}
+
+.caja__enviar {
+  flex: 0 0 auto;
+}
+.caja__dictado {
+  flex: 0 0 auto;
+  align-self: flex-end;
+  min-width: var(--toque);
+}
+
+.caja__dictado > div {
+  position: static;
+}
+
+.caja__dictado button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--toque);
+  min-width: var(--toque);
+  height: var(--toque);
+  min-height: var(--toque);
+  padding: 0;
+  border: 1px solid var(--corteza-clara);
+  border-radius: var(--bisel-boton);
+  corner-shape: bevel;
+  background: var(--tablon);
+  box-shadow: var(--canto);
+  color: var(--marfil);
+}
+
+.caja__dictado button:hover,
+.caja__dictado button:active {
+  background: var(--tablon-vivo);
+}
+
+.caja__dictado button:disabled {
+  border-color: var(--linea);
+  background: var(--hueco);
+  box-shadow: var(--canto-hondo);
+  color: var(--niebla);
+}
+
+.caja__dictado kbd {
+  border-color: var(--linea-fuerte);
+  background: var(--tablon);
+  color: var(--marfil);
+  font-size: var(--tam-13);
+}
+
+.caja__dictado [role='alert'] {
+  position: absolute;
+  right: var(--orilla);
+  bottom: calc(100% + var(--espacio-2));
+  z-index: var(--capa-avisos);
+  width: min(22rem, calc(100vw - 2 * var(--orilla)));
+  max-width: calc(100vw - 2 * var(--orilla));
+  margin: 0;
+  padding: var(--espacio-2) var(--espacio-3);
+  border: 1px solid var(--sangre);
+  border-radius: var(--bisel-ficha);
+  corner-shape: bevel;
+  background: var(--panel);
+  box-shadow: var(--talla);
+  color: var(--hueso);
+  font-size: var(--tam-15);
+  line-height: 1.35;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+
+@media (max-width: 699.98px) {
+  .caja__aside {
+    justify-content: center;
+    width: var(--toque);
+    min-width: var(--toque);
+    height: var(--toque);
+    padding: 0;
+  }
+
+  .caja__aside-texto {
+    display: none;
+  }
+}
+
+@media (min-width: 700px) and (min-height: 540.02px) {
+  .caja__sugerencias {
+    flex-wrap: wrap;
+    overflow-x: visible;
+  }
+
+  .caja__sugerencia {
+    max-width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .caja__sugerencia {
+    animation: none;
+  }
+}
+
+/* Acostado, la caja mide media pantalla: el botón se queda con su icono y el renglón gana el espacio. */
+@media (orientation: landscape) and (max-height: 540px) and (max-width: 1099.98px) {
+  .caja__aside-texto {
+    display: none;
+  }
+}

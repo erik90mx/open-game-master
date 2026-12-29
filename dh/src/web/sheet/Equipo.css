@@ -1,0 +1,539 @@
+/* Equipo: lo que lleva el personaje, el cuerpo y el lugar abierto. */
+.equipo {
+  container-type: inline-size;
+  min-width: 0;
+}
+
+.equipo__cabecera {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--espacio-2);
+}
+
+.equipo__cabecera h3 {
+  --hueso: var(--flor);
+  margin: 0;
+  color: var(--flor);
+  font-family: var(--fuente-titulo);
+  font-size: var(--tam-20);
+  font-weight: 600;
+}
+
+.equipo__oro {
+  margin: 0;
+  color: var(--niebla);
+  font-family: var(--fuente-titulo);
+  font-size: var(--tam-15);
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.equipo__cuerpo {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+  gap: var(--espacio-3);
+  min-width: 0;
+}
+
+@container (min-width: 720px) {
+  .equipo__cuerpo {
+    grid-template-columns: minmax(0, 1fr) 26rem;
+    align-items: start;
+  }
+}
+
+.equipo__lista {
+  min-width: 0;
+}
+
+.equipo__lista .stagger-pop {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 8rem), 1fr));
+  gap: 6px;
+  min-width: 0;
+}
+
+.equipo [data-doll-pack] {
+  padding: var(--espacio-2);
+  border: 1px solid var(--linea);
+  border-radius: var(--bisel-ficha);
+  corner-shape: bevel;
+  background: var(--hueco);
+  box-shadow: var(--canto-hondo);
+}
+
+.equipo [data-doll-pack][data-drop] {
+  border-color: var(--esperanza);
+  outline: var(--foco-ancho) solid var(--esperanza);
+  outline-offset: var(--foco-sep);
+}
+
+.equipo [data-doll-pack][data-drop='over'] {
+  background: var(--esperanza-hondo);
+}
+
+/* La ficha llena su celda; el dibujo va a la izquierda y el nombre cabe en
+   hasta tres renglones. En uso, la nota queda debajo del nombre. */
+.equipo__lista .info-chip {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  max-width: none;
+  min-width: 0;
+  min-height: var(--toque);
+  padding: var(--espacio-1) var(--espacio-2);
+  border: 1px solid var(--linea);
+  border-radius: var(--bisel-ficha);
+  corner-shape: bevel;
+  background: var(--hueco);
+  box-shadow: var(--canto-hondo);
+  color: var(--hueso);
+  font-size: var(--tam-13);
+}
+
+.equipo__lista .info-chip:hover {
+  border-color: var(--linea-fuerte);
+  background: var(--tablon-vivo);
+  transform: none;
+}
+
+.equipo__lista .info-chip[data-tone='on'] {
+  border-color: var(--linea-fuerte);
+  background: var(--tablon-vivo);
+  color: var(--hueso);
+}
+
+.equipo__lista [data-chip] > span {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  column-gap: var(--espacio-2);
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.equipo__lista [data-chip] > span > span:first-child {
+  grid-column: 1;
+  grid-row: 1 / span 2;
+}
+
+.equipo__lista [data-chip] > span > .truncate {
+  grid-column: 2;
+  grid-row: 1;
+  min-width: 0;
+  max-width: 100%;
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+  white-space: normal;
+  text-overflow: clip;
+  overflow-wrap: break-word;
+  hyphens: auto;
+  font-size: var(--tam-13);
+  line-height: 1.25;
+}
+
+/* Sin nota debajo, el nombre queda a media altura del dibujo. */
+.equipo__lista [data-chip]:not([data-tone='on']) > span > .truncate {
+  grid-row: 1 / span 2;
+}
+
+.equipo__lista [data-chip][data-tone='on'] > span > .truncate + span {
+  grid-column: 2;
+  grid-row: 2;
+  min-width: 0;
+  color: var(--niebla);
+  font-size: var(--tam-13);
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+
+/* La marca de información: el selector gana por especificidad al
+   button[aria-label] de motor.css, que le impone min-width: var(--toque). */
+.equipo .equipo__lista [data-chip] > button {
+  flex: 0 0 auto;
+  min-width: 0;
+  color: var(--niebla);
+}
+
+.equipo .equipo__lista [data-chip] > button:hover {
+  color: var(--hueso);
+}
+
+/* Con el dedo, toda la ficha abre su texto y la marca va pequeña en la esquina. */
+@media (pointer: coarse) {
+  .equipo .equipo__lista [data-chip]:has(> button) {
+    padding-right: 20px;
+  }
+
+  .equipo .equipo__lista [data-chip] > button {
+    position: absolute;
+    /* Con el borde de la ficha incluido, para llegar a los 44 px. */
+    inset: -1px;
+    z-index: 1;
+    display: flex;
+    align-items: flex-start;
+    justify-content: flex-end;
+    width: calc(100% + 2px);
+    height: calc(100% + 2px);
+    min-width: 0;
+    min-height: 0;
+    padding: var(--espacio-1);
+    border: 0;
+    border-radius: 0;
+    background: var(--transparente);
+    color: var(--niebla);
+  }
+
+  .equipo .equipo__lista [data-chip] > button svg {
+    width: 14px;
+    height: 14px;
+  }
+}
+
+/* Con ratón, la marca mide 28 px a la derecha y la lista se desplaza sola. */
+@media (hover: hover) and (pointer: fine) {
+  .equipo__lista {
+    max-height: 40vh;
+    overflow-y: auto;
+  }
+
+  /* La marca de 28 px pide celdas más anchas para no partir palabras. */
+  .equipo__lista .stagger-pop {
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 11rem), 1fr));
+  }
+
+  .equipo .equipo__lista .info-chip {
+    min-height: 36px;
+  }
+
+  .equipo .equipo__lista [data-chip] > button {
+    position: static;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 28px;
+    width: 28px;
+    height: 100%;
+    min-width: 0;
+    min-height: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: var(--transparente);
+    color: var(--niebla);
+  }
+
+  .equipo .equipo__lista [data-chip] > button svg {
+    width: 14px;
+    height: 14px;
+  }
+}
+
+.equipo [data-paperdoll] {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacio-2);
+  min-width: 0;
+  font-size: var(--tam-13);
+}
+
+.equipo [data-paperdoll] > * {
+  margin-top: 0 !important;
+}
+
+.equipo [data-paperdoll] p,
+.equipo [data-paperdoll] span {
+  font-size: var(--tam-13);
+  line-height: 1.3;
+}
+
+.equipo [data-paperdoll] [data-doll-drag-hint] {
+  color: var(--niebla);
+}
+
+.equipo [data-paperdoll] > div > .grid {
+  gap: var(--espacio-2);
+}
+
+.equipo [data-paperdoll] > div > .grid > div {
+  gap: var(--espacio-2);
+}
+
+/* La figura mide según el ancho de la pieza: 48, 72 desde 300 y 96 desde 480. */
+.equipo [data-paperdoll] > div > .grid > svg {
+  width: 48px;
+  height: auto;
+  max-height: none;
+  align-self: center;
+  color: var(--linea-fuerte);
+  fill: none;
+  stroke: currentColor;
+}
+
+@container (min-width: 300px) {
+  .equipo [data-paperdoll] > div > .grid > svg {
+    width: 72px;
+  }
+}
+
+@container (min-width: 480px) {
+  .equipo [data-paperdoll] > div > .grid > svg {
+    width: 96px;
+  }
+}
+
+/* Bajo 300 los lugares de abajo van en una columna; desde 300, dos y el tercero entero. */
+.equipo [data-paperdoll] > div > .grid + .grid {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+@container (min-width: 300px) {
+  .equipo [data-paperdoll] > div > .grid + .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .equipo [data-paperdoll] > div > .grid + .grid > :nth-child(3) {
+    grid-column: 1 / -1;
+  }
+}
+
+.equipo [data-paperdoll] svg circle {
+  fill: var(--noche);
+  stroke: var(--linea-fuerte);
+}
+
+.equipo [data-paperdoll] svg circle[class*='fill-amber'] {
+  fill: var(--hueso);
+  stroke: var(--hueso);
+}
+
+.equipo [data-paperdoll] svg circle[class*='stroke-amber'] {
+  stroke: var(--esperanza);
+}
+
+.equipo [data-doll-place] {
+  min-height: var(--toque);
+  min-width: 0;
+  padding: var(--espacio-2);
+  border: 1px solid var(--linea);
+  border-radius: var(--bisel-ficha);
+  corner-shape: bevel;
+  background: var(--hueco);
+  box-shadow: var(--canto-hondo);
+  color: var(--hueso);
+  font-size: var(--tam-13);
+  text-align: left;
+}
+
+.equipo [data-doll-place][data-filled='true'] {
+  border-style: solid;
+  border-color: var(--corteza-clara);
+  background: var(--tablon);
+  box-shadow: var(--canto);
+  color: var(--hueso);
+}
+
+.equipo [data-doll-place]:not([data-filled='true']) {
+  border-style: dashed;
+  border-color: var(--linea);
+  color: var(--niebla);
+}
+
+.equipo [data-doll-place]:hover,
+.equipo [data-doll-place]:active {
+  background: var(--tablon-vivo);
+}
+
+/* motor.css apaga con !important los border-amber-* y bg-amber-*; estos tres
+   estados recuperan el dorado con más especificidad y !important. */
+.equipo .equipo__cuerpo.motor [data-doll-place][aria-expanded='true'] {
+  border-style: solid !important;
+  border-color: var(--esperanza) !important;
+  background: var(--tablon-elegido) !important;
+  color: var(--hueso);
+}
+
+.equipo .equipo__cuerpo.motor [data-doll-place][data-drop='fits'] {
+  border-style: solid !important;
+  border-color: var(--esperanza) !important;
+  background: var(--tablon-elegido) !important;
+  outline: var(--foco-ancho) solid var(--esperanza);
+  outline-offset: var(--foco-sep);
+}
+
+.equipo .equipo__cuerpo.motor [data-doll-place][data-drop='over'] {
+  border-style: solid !important;
+  border-color: var(--esperanza) !important;
+  background: var(--tablon-elegido) !important;
+  color: var(--hueso);
+}
+
+.equipo [data-doll-place][data-drop='lifted'],
+.equipo [data-doll-place][data-drop='other'] {
+  opacity: 0.5;
+}
+
+.equipo [data-doll-place] > span[aria-hidden='true'] {
+  width: 24px;
+  height: 24px;
+  flex: 0 0 24px;
+}
+
+.equipo [data-doll-panel] {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacio-2);
+  min-width: 0;
+  padding: var(--espacio-3);
+  border: 1px solid var(--esperanza);
+  border-radius: var(--bisel-ficha);
+  corner-shape: bevel;
+  background: var(--panel);
+  box-shadow: var(--talla);
+  font-size: var(--tam-13);
+}
+
+.equipo [data-doll-panel] > p {
+  margin: 0;
+  color: var(--niebla);
+  font-size: var(--tam-13);
+  line-height: 1.4;
+}
+
+.equipo-fila-grupo {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacio-2);
+  min-width: 0;
+  padding: var(--espacio-1) 0;
+  border-bottom: 1px solid var(--linea);
+}
+
+.equipo-fila-grupo:last-child {
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+
+/* Renglón 1: dibujo, datos y soltar. Renglón 2: el botón o la razón. */
+.equipo-fila {
+  display: grid;
+  grid-template-columns: 24px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--espacio-2);
+  min-width: 0;
+  font-size: var(--tam-13);
+}
+
+.equipo-fila--llevable {
+  cursor: grab;
+  user-select: none;
+}
+
+/* Arriba, a la altura del centro de "Soltar", por largo que sea el texto. */
+.equipo-fila__dibujo {
+  grid-column: 1;
+  grid-row: 1;
+  align-self: start;
+  width: 24px;
+  height: 24px;
+  margin-block: calc((var(--toque) - 24px) / 2);
+}
+
+.equipo-fila__datos {
+  display: flex;
+  grid-column: 2;
+  grid-row: 1;
+  flex-direction: column;
+  gap: var(--espacio-1);
+  min-width: 0;
+}
+
+.equipo-fila__etiqueta {
+  color: var(--hueso);
+  font-family: var(--fuente-titulo);
+  font-size: var(--tam-15);
+  font-weight: 600;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+
+.equipo-fila__detalle {
+  color: var(--niebla);
+  font-size: var(--tam-13);
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+
+.equipo-fila__soltar {
+  grid-column: 3;
+  grid-row: 1;
+  align-self: start;
+  justify-self: end;
+}
+
+.equipo-fila__accion {
+  display: flex;
+  grid-column: 2 / -1;
+  grid-row: 2;
+  align-items: center;
+  min-width: 0;
+}
+
+.equipo-fila__bloqueo {
+  color: var(--niebla);
+  font-size: var(--tam-13);
+  line-height: 1.35;
+}
+
+.equipo-fila__pregunta {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacio-2);
+  padding: var(--espacio-3);
+  border: 1px solid var(--linea-fuerte);
+  border-radius: var(--bisel-ficha);
+  corner-shape: bevel;
+  background: var(--hueco);
+  box-shadow: var(--canto-hondo);
+  font-size: var(--tam-13);
+}
+
+.equipo-fila__pregunta p {
+  margin: 0;
+  color: var(--hueso);
+  font-size: var(--tam-13);
+  line-height: 1.4;
+}
+
+.equipo-fila__pregunta-acciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--espacio-2);
+}
+
+/* El fantasma del arrastre se dibuja fuera de .equipo, en el portal de la página. */
+[data-doll-ghost] {
+  background: var(--tablon);
+  box-shadow: var(--canto);
+  border-color: var(--corteza-clara);
+  color: var(--hueso);
+  font-size: var(--tam-13);
+}
+
+[data-doll-ghost][data-over] {
+  border-color: var(--esperanza);
+}
+
+/* En la columna estrecha los lugares de los lados van sin dibujo. */
+@container (max-width: 299.98px) {
+  .equipo [data-paperdoll] > div > .grid > div > [data-doll-place] > span[aria-hidden='true']:first-child {
+    display: none;
+  }
+}

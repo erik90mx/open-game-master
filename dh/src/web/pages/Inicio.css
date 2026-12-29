@@ -1,0 +1,168 @@
+.inicio {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacio-4);
+  width: min(1100px, 100%);
+  margin: 0 auto;
+  padding: var(--espacio-4) var(--orilla) var(--espacio-12);
+}
+
+.inicio__arriba {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+}
+
+.inicio__selector {
+  flex: 1 1 auto;
+  width: 100%;
+  max-width: 420px;
+  min-width: 0;
+}
+
+.inicio__nombre h1 {
+  margin: 0;
+  font-family: var(--fuente-gotica);
+  font-size: var(--tam-80);
+  font-weight: 600;
+  line-height: 0.92;
+  color: var(--flor);
+  text-shadow: var(--sombra-letra);
+}
+
+.inicio__estado {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--espacio-3);
+  padding: var(--espacio-6);
+  border: 1px solid var(--sangre);
+  border-radius: var(--bisel-panel);
+  corner-shape: bevel;
+  background: var(--panel);
+  box-shadow: var(--talla);
+  color: var(--hueso);
+}
+
+.inicio__estado p {
+  margin: 0;
+  max-width: var(--renglon);
+}
+
+.inicio__vacio {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--espacio-4);
+  padding: var(--espacio-8) var(--espacio-6);
+  border: 1px dashed var(--linea-fuerte);
+  border-radius: var(--bisel-panel);
+  corner-shape: bevel;
+  background: var(--panel);
+  box-shadow: var(--talla);
+}
+
+.inicio__dados {
+  display: flex;
+  align-items: center;
+  gap: var(--espacio-4);
+}
+
+.inicio__vacio-titulo {
+  font-size: var(--tam-26);
+}
+
+.inicio__vacio-texto {
+  margin: 0;
+  max-width: var(--renglon);
+  color: var(--niebla);
+  font-size: var(--tam-17);
+  line-height: var(--interlinea-cronica);
+}
+
+.inicio__acciones {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--espacio-2);
+}
+
+.inicio__accion {
+  width: 100%;
+  min-height: 60px;
+  justify-content: flex-start;
+  gap: var(--espacio-3);
+  padding: var(--espacio-2) var(--espacio-3);
+  text-align: left;
+  text-decoration: none;
+}
+
+.inicio__accion .boton__texto,
+.inicio__accion > span:last-child:not(.inicio__glifo) {
+  flex: 1 1 auto;
+  min-width: 0;
+  text-align: left;
+}
+
+.inicio__glifo {
+  flex: 0 0 auto;
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  overflow: visible;
+}
+
+.inicio__formulario {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacio-3);
+}
+
+.inicio__hoja-pie {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--espacio-2);
+}
+
+@media (min-width: 1000px) {
+  .inicio__acciones {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .inicio__nombre h1 {
+    font-size: clamp(var(--tam-80), 11vh, var(--tam-128));
+  }
+}
+
+/* En un celular corto, «Seguir jugando» cabe sin bajar el arte: se aprieta el espacio. */
+@media (max-width: 540px) and (max-height: 860px) {
+  .inicio {
+    gap: var(--espacio-2);
+    padding-top: var(--espacio-2);
+    padding-bottom: var(--espacio-8);
+  }
+
+  .inicio__destacada {
+    gap: var(--espacio-2);
+    margin: var(--espacio-2) 4px var(--espacio-1);
+    padding: var(--espacio-3);
+  }
+
+  .inicio .ts-title-block {
+    gap: var(--espacio-1);
+    padding: var(--espacio-1) 0;
+  }
+
+  .inicio .ts-party {
+    margin-block: 0;
+  }
+
+  .inicio .ts-actions {
+    margin-top: 0;
+  }
+}

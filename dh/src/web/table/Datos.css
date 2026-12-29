@@ -1,0 +1,30 @@
+.datos-estado {
+  margin: 0;
+  padding: var(--espacio-6) var(--espacio-4);
+  color: var(--niebla);
+  font-size: var(--tam-15);
+  text-align: center;
+}
+
+.datos-error {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--espacio-3);
+  padding: var(--espacio-4);
+  border: 1px solid var(--sangre);
+  border-radius: var(--bisel-panel);
+  corner-shape: bevel;
+  background: var(--sangre-hondo);
+  color: var(--hueso);
+}
+
+.datos-error__texto {
+  margin: 0;
+  font-size: var(--tam-15);
+}
+
+.table-panel {
+  min-width: 0;
+  color: var(--hueso);
+}

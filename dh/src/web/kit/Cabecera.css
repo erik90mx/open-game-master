@@ -1,0 +1,216 @@
+/* El travesaño de DH: viga de tablón, sin rama ni flores. */
+.cabecera {
+  position: relative;
+  z-index: var(--capa-franjas);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--espacio-2);
+  width: 100%;
+  height: 52px;
+  min-height: 52px;
+  padding: 0 var(--espacio-3);
+  border-bottom: 1px solid var(--corteza-honda);
+  background: var(--tablon);
+  box-shadow: inset 0 -1px 0 var(--corteza-clara), var(--canto);
+  color: var(--hueso);
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.cabecera__marca {
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: var(--toque);
+  color: var(--flor);
+  text-decoration: none;
+}
+
+.cabecera__marca:is(:hover, :focus-visible) {
+  color: var(--flor);
+}
+
+.cabecera__d20 {
+  flex: 0 0 auto;
+  width: 28px;
+  height: 28px;
+  color: var(--flor);
+}
+
+.cabecera__nombre {
+  min-width: 0;
+  overflow: hidden;
+  color: var(--flor);
+  font-family: var(--fuente-titulo);
+  font-size: var(--tam-17);
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: 0;
+  text-overflow: ellipsis;
+  text-transform: none;
+  white-space: nowrap;
+}
+
+.cabecera__cuenta {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: var(--espacio-1);
+  min-width: 0;
+}
+
+.cabecera__comunidad {
+  display: none;
+  align-items: center;
+}
+
+.cabecera__comunidad a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: var(--toque);
+  min-height: var(--toque);
+  color: var(--niebla);
+}
+
+.cabecera__comunidad a:is(:hover, :focus-visible) {
+  color: var(--hueso);
+}
+
+/* La campana y «Cómo jugar»: dos fichas de tablón iguales. */
+.cabecera__jugar,
+.cabecera__campana button[aria-expanded] {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--espacio-2);
+  min-width: var(--toque);
+  height: var(--toque);
+  min-height: var(--toque);
+  padding: 0 var(--espacio-3);
+  border: 1px solid var(--corteza-clara);
+  border-radius: var(--bisel-ficha);
+  corner-shape: bevel;
+  background: var(--tablon);
+  box-shadow: var(--canto);
+  color: var(--hueso);
+  font-family: var(--fuente-texto);
+  font-size: var(--tam-15);
+  line-height: 1.1;
+  letter-spacing: 0;
+  text-transform: none;
+  cursor: pointer;
+}
+
+:is(.cabecera__jugar, .cabecera__campana button[aria-expanded]):is(:hover, :active) {
+  background: var(--tablon-vivo);
+  color: var(--flor);
+}
+
+.cabecera__campana button[aria-expanded] {
+  position: relative;
+  padding: 0;
+}
+
+.cabecera__jugar-texto {
+  white-space: nowrap;
+}
+
+.cabecera__cuenta-nombre {
+  display: none;
+  margin-left: var(--espacio-2);
+  max-width: 160px;
+  overflow: hidden;
+  color: var(--niebla);
+  font-family: var(--fuente-texto);
+  font-size: var(--tam-15);
+  line-height: 1.1;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.cabecera__cuenta > button[aria-label='Cuenta'] {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--toque);
+  height: var(--toque);
+  min-width: var(--toque);
+  min-height: var(--toque);
+  padding: 0;
+  border-radius: var(--redondo);
+  background: transparent;
+  box-shadow: none;
+}
+
+.cabecera__cuenta > button[aria-label='Cuenta'] > :is(img, span) {
+  width: 36px;
+  height: 36px;
+}
+
+.cabecera__cuenta > button[aria-label='Cuenta'] img {
+  border: 1px solid var(--corteza-clara) !important;
+  border-radius: var(--redondo);
+  object-fit: cover;
+}
+
+.cabecera__campana button[aria-expanded] > svg {
+  width: 20px;
+  height: 20px;
+}
+
+/* El número sin leer: ficha hueso con tinta noche. */
+.cabecera__campana button[aria-expanded] > span {
+  position: absolute;
+  top: -2px;
+  right: -2px;
+  min-width: 16px;
+  padding: 1px var(--espacio-1);
+  border-radius: var(--redondo);
+  background: var(--hueso) !important;
+  background-image: none !important;
+  box-shadow: none !important;
+  color: var(--noche) !important;
+  font-family: var(--fuente-texto);
+  font-size: var(--tam-13);
+  font-weight: 700;
+  line-height: 1;
+}
+
+.cabecera__cuenta > button[aria-label='Cuenta']:hover {
+  box-shadow: none;
+}
+
+.cabecera__cuenta > button[aria-label='Cuenta']:focus-visible {
+  outline: var(--foco-ancho) solid var(--esperanza);
+  outline-offset: var(--foco-sep);
+  box-shadow: none;
+}
+
+.cabecera__aviso {
+  padding: 0 var(--orilla) var(--espacio-2);
+  border-bottom: 1px solid var(--linea);
+  background: var(--noche);
+}
+
+@media (max-width: 639.98px) {
+  .cabecera__jugar {
+    padding: 0;
+  }
+
+  .cabecera__jugar-texto {
+    display: none;
+  }
+}
+
+@media (min-width: 900px) {
+  .cabecera__cuenta-nombre {
+    display: block;
+  }
+}
+
+@media (min-width: 1100px) {
+  .cabecera__comunidad {
+    display: flex;
+  }
+}

@@ -1,0 +1,494 @@
+.mesa {
+  position: fixed;
+  isolation: isolate;
+  top: var(--mesa-top, 0px);
+  right: 0;
+  left: 0;
+  display: flex;
+  flex-direction: column;
+  height: var(--mesa-alto, 100dvh);
+  padding-top: env(safe-area-inset-top);
+  padding-bottom: env(safe-area-inset-bottom);
+  background: var(--suelo);
+  color: var(--hueso);
+  overflow: hidden;
+}
+
+.mesa__luz {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.mesa__luz::before,
+.mesa__luz::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 900ms ease;
+  pointer-events: none;
+}
+
+.mesa__luz::before {
+  background: radial-gradient(ellipse 60% 46% at 50% 0%, color-mix(in srgb, var(--esperanza) 20%, transparent), transparent 70%);
+}
+
+.mesa__luz::after {
+  background: radial-gradient(ellipse 60% 46% at 50% 0%, color-mix(in srgb, var(--miedo) 20%, transparent), transparent 70%);
+}
+
+.mesa__luz[data-tramo='esperanza']::before {
+  opacity: 1;
+}
+
+.mesa__luz[data-tramo='miedo']::after {
+  opacity: 1;
+}
+
+.mesa__reconectando {
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  z-index: calc(var(--capa-franjas) + 2);
+  height: 2px;
+  background: var(--niebla);
+  pointer-events: none;
+  animation: mesa-reconectando 1.4s ease-in-out infinite;
+}
+
+.mesa__cuerpo {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  min-height: 0;
+  min-width: 0;
+}
+
+.mesa__centro {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  min-height: 0;
+  min-width: 0;
+}
+
+.mesa__cronica {
+  display: flex;
+  flex: 1 1 auto;
+  min-height: 0;
+  min-width: 0;
+}
+
+.mesa__hoja {
+  display: none;
+}
+
+.mesa__adversarios-movil,
+.mesa__franja,
+.mesa__elegir,
+.mesa__mano,
+.mesa__caja,
+.mesa__cierre,
+.mesa__panel-espera {
+  flex: 0 0 auto;
+  min-width: 0;
+}
+
+.mesa__cierre {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--espacio-3);
+  padding: var(--espacio-3) var(--orilla);
+  border-top: 1px solid var(--corteza-clara);
+  background: var(--tablon);
+  box-shadow: var(--canto);
+  color: var(--marfil);
+}
+
+.mesa__cierre p {
+  flex: 1 1 200px;
+  margin: 0;
+  max-width: var(--renglon);
+  font-size: var(--tam-15);
+  line-height: 1.4;
+}
+
+.mesa__centro .mesa__elegir {
+  border-top: 1px solid var(--linea);
+}
+
+.mesa__franja {
+  min-height: var(--mesa-franja);
+}
+
+.mesa__mano {
+  min-height: var(--mesa-barra);
+}
+
+.mesa--teclado .mesa__franja,
+.mesa--teclado .mesa__mano,
+.mesa--teclado .mesa__inferior {
+  display: none;
+}
+
+.mesa--teclado .mesa__inferior::before {
+  display: none;
+}
+
+.mesa__panel {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  min-height: 0;
+  min-width: 0;
+  padding: var(--espacio-4) var(--orilla) var(--espacio-6);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.mesa__panel > .motor,
+.mesa__panel .table-panel {
+  min-width: 0;
+}
+
+.mesa--panel .mesa__centro {
+  display: none;
+}
+
+.mesa__inferior {
+  position: relative;
+  flex: 0 0 auto;
+  min-width: 0;
+  background: transparent;
+}
+
+.mesa__inferior::before {
+  content: '';
+  position: absolute;
+  z-index: 1;
+  inset: -7px 0 auto;
+  height: 0;
+  border-top: 11px solid transparent;
+  border-image: var(--arte-marco) var(--marco-corte) 0 0 0 / 11px 0 0 0 round;
+  pointer-events: none;
+}
+
+.mesa__pendiente {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--espacio-2);
+  height: var(--mesa-respuesta);
+  min-height: var(--mesa-respuesta);
+  padding: 0 var(--orilla);
+  border-top: 1px solid var(--linea);
+  background: var(--miedo-hondo);
+  color: var(--hueso);
+}
+
+.mesa__pendiente-texto {
+  min-width: 0;
+  font-family: var(--fuente-titulo);
+  font-size: var(--tam-15);
+  font-weight: 600;
+}
+
+.mesa__pendiente .mesa__pendiente-boton {
+  flex: 0 0 auto;
+  min-height: 0;
+  height: calc(var(--mesa-respuesta) - var(--espacio-2));
+  padding: 0 var(--espacio-3);
+  font-size: var(--tam-13);
+}
+
+.mesa__barra {
+  display: block;
+  min-width: 0;
+}
+
+.mesa__rail {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  min-width: 0;
+  padding-top: var(--espacio-2);
+  border-left: 1px solid var(--linea);
+  background: var(--tablon);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+@keyframes mesa-reconectando {
+  0%,
+  100% {
+    opacity: 0.35;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@media (min-width: 700px) and (max-width: 1099.98px) {
+  .mesa__centro {
+    width: 100%;
+    max-width: var(--mesa-cronica-max);
+    margin: 0 auto;
+  }
+}
+
+@media (min-width: 1100px) {
+  .mesa {
+    padding: 20px;
+  }
+
+  .mesa__cuerpo {
+    display: grid;
+    grid-template-columns:
+      minmax(var(--mesa-cronica-min), var(--mesa-cronica-max))
+      clamp(var(--mesa-panel-min), var(--mesa-panel-vw), var(--mesa-panel-max))
+      var(--mesa-rail);
+    justify-content: center;
+    gap: 0;
+    min-height: 0;
+    padding: 0;
+  }
+
+  .mesa__hoja {
+    display: none;
+    padding-bottom: 60px;
+  }
+
+  .mesa__franja {
+    display: block;
+  }
+
+  .mesa__adversarios-movil {
+    display: none;
+  }
+
+  .mesa__centro {
+    min-height: 0;
+    max-width: none;
+    margin: 0;
+  }
+
+  .mesa__panel {
+    padding: var(--espacio-4) var(--espacio-4) 60px;
+    border-left: 1px solid var(--linea);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+
+  .mesa__inferior {
+    display: none;
+  }
+}
+
+@media (min-width: 1240px) {
+  .mesa__cuerpo {
+    grid-template-columns:
+      var(--mesa-hoja)
+      minmax(var(--mesa-cronica-min), var(--mesa-cronica-max))
+      clamp(var(--mesa-panel-min), var(--mesa-panel-vw), var(--mesa-panel-max))
+      var(--mesa-rail);
+  }
+
+  .mesa__hoja {
+    display: block;
+    min-height: 0;
+    min-width: 0;
+    padding: var(--espacio-4) var(--espacio-4) 60px;
+    border-right: 1px solid var(--linea);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+
+  .mesa__franja {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mesa__reconectando {
+    animation: none;
+  }
+
+  .mesa__luz::before,
+  .mesa__luz::after {
+    transition: none;
+  }
+}
+
+/* Con letra grande y pantalla de celular, la barra deja solo el nombre de la
+   pestaña activa; los demás siguen ahí para lectores de pantalla. */
+@media (max-width: 480px) {
+  html[data-letra="grande"] .mesa__barra nav > button:not([aria-current='page']) .eyebrow {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  html[data-letra="grande"] .mesa__barra nav > button[aria-current='page'] {
+    flex: 0 1 auto;
+    min-width: 0;
+    padding-inline: var(--espacio-2);
+  }
+
+  html[data-letra="grande"] .mesa__barra nav > button[aria-current='page'] .eyebrow {
+    width: auto;
+    min-width: 0;
+    overflow: visible;
+    text-overflow: clip;
+  }
+}
+
+/* Combate en escritorio: el tablero ocupa la columna del panel y crece. */
+@media (min-width: 1100px) {
+  .mesa {
+    --mesa-combate-min: 480px;
+    --mesa-combate-ratio: 1.3fr;
+  }
+
+  .mesa--combate .mesa__cuerpo {
+    grid-template-columns:
+      minmax(var(--mesa-cronica-min), 1fr)
+      minmax(var(--mesa-combate-min), var(--mesa-combate-ratio))
+      var(--mesa-rail);
+  }
+
+  .mesa--combate .mesa__panel {
+    padding: var(--espacio-4) var(--espacio-4) 60px;
+    overflow-y: auto;
+  }
+}
+
+@media (min-width: 1240px) {
+  .mesa--combate .mesa__cuerpo {
+    grid-template-columns:
+      var(--mesa-hoja)
+      minmax(var(--mesa-cronica-min), 1fr)
+      minmax(var(--mesa-combate-min), var(--mesa-combate-ratio))
+      var(--mesa-rail);
+  }
+}
+
+/* En celular la crónica deja su sitio al tablero; lo de abajo sigue vivo. */
+@media (max-width: 1099.98px) {
+  .mesa__cronica > .combate {
+    flex: 1 1 auto;
+  }
+
+  .mesa--combate .mesa__cronica > .cronica-caja {
+    display: none;
+  }
+
+  /* Las sugerencias esperan en Mesa: aquí el alto es para el mapa. */
+  .mesa--combate .caja__sugerencias {
+    display: none;
+  }
+}
+
+@media (max-width: 1099.98px) {
+  .mesa__adversarios-movil {
+    padding-top: 14px;
+  }
+}
+
+/* Celular acostado: dos columnas a todo el ancho. */
+@media (orientation: landscape) and (max-height: 540px) and (max-width: 1099.98px) {
+  .mesa__adversarios-movil {
+    padding-top: 0;
+  }
+
+  .mesa__inferior::before {
+    display: none;
+  }
+  .mesa {
+    --orilla: var(--espacio-4);
+    --mesa-barra-inferior: var(--toque);
+  }
+
+  .mesa__centro {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) clamp(300px, 38vw, 380px);
+    grid-template-rows: auto auto auto minmax(0, 1fr) auto;
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    min-height: 0;
+    min-width: 0;
+  }
+
+  .mesa__centro > .mesa__cronica {
+    grid-column: 1;
+    grid-row: 1 / -1;
+    min-height: 0;
+    min-width: 0;
+    border-right: 1px solid var(--linea);
+  }
+
+  .mesa__centro > :not(.mesa__cronica) {
+    grid-column: 2;
+    min-height: 0;
+    min-width: 0;
+  }
+
+  .mesa__adversarios-movil {
+    grid-row: 1;
+  }
+
+  .mesa__franja {
+    grid-row: 2;
+  }
+
+  .mesa__mano {
+    grid-row: 3;
+  }
+
+  .mesa__caja,
+  .mesa__cierre {
+    grid-row: 5;
+    align-self: end;
+  }
+
+  .mesa__panel-espera {
+    display: block;
+    grid-row: 3 / -1;
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+
+  .mesa__panel-espera .espera {
+    min-height: 100%;
+    max-height: none;
+    overflow: visible;
+  }
+
+  .mesa__elegir {
+    grid-row: 2 / -1;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+
+  .mesa__elegir .elegir {
+    min-height: 100%;
+    max-height: none;
+    overflow: visible;
+  }
+
+  .mesa--teclado .mesa__adversarios-movil {
+    display: none;
+  }
+}
